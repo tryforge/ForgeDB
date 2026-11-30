@@ -1,12 +1,17 @@
-import { ArgType, IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
 
 export default new NativeFunction({
     name: "$getRoleVar",
     version: "2.0.0",
     description: "Returns a variable's value of a role",
-    output: ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -31,9 +36,15 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx, [name, role, def]) {
-        const data = await DataBase.get({ name, id: role.id, type: "role", guildId: role.guild.id }).then((x) => x?.value)
+        const data = await DataBase.get({
+            type: "role",
+            name,
+            id: role.id,
+            guildId: role.guild.id
+        }).then((x) => x?.value)
+
         if (data === null || data === undefined) {
             if (def) return this.successJSON(def)
             else if (ForgeDB.defaults && name in ForgeDB.defaults) {

@@ -1,5 +1,10 @@
-import { ArgType, IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
 
 export default new NativeFunction({
@@ -20,7 +25,7 @@ export default new NativeFunction({
             name: "member ID",
             description: "The member ID for which to retrieve the variable value",
             rest: false,
-            type: ArgType.String,
+            type: ArgType.User,
             required: false,
         },
         {
@@ -40,7 +45,11 @@ export default new NativeFunction({
     ],
     brackets: true,
     async execute(ctx, [name, member, guild, def]) {
-        const data = await DataBase.get({ name, id: member ?? ctx.member!.id, type: "member", guildId: guild?.id ?? ctx.guild!.id }).then((x) => x?.value)
+        const id = member?.id ?? ctx.member?.id
+        const guildId = guild?.id ?? ctx.guild?.id
+        if (!id || !guildId) return this.success()
+
+        const data = await DataBase.get({ type: "member", name, id, guildId }).then((x) => x?.value)
         if (data === null || data === undefined) {
             if (def) return this.successJSON(def)
             else if (ForgeDB.defaults && name in ForgeDB.defaults) {

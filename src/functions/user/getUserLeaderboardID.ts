@@ -1,5 +1,11 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase, SortType } from "../../util"
+import { DataBase } from "../../structures"
+import { SortType } from "../../types"
 
 export default new NativeFunction({
     name: "$getUserLeaderboardID",
@@ -31,9 +37,13 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.User,
-    async execute(ctx, [name, sortType, pos]) {
-        const data = await DataBase.find({ name, type: "user" })
-        const user = data.sort((x, y) => (sortType === SortType.asc ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value)))[pos - 1]
+    async execute(_ctx, [name, sortType, pos]) {
+        const data = await DataBase.find({ type: "user", name })
+        const user = data.sort((x, y) => (
+            sortType === SortType.asc
+                ? Number(x.value) - Number(y.value)
+                : Number(y.value) - Number(x.value)
+        ))[pos - 1]
         return this.success(user?.id)
     },
 })

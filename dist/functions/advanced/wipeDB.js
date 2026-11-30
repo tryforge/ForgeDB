@@ -1,17 +1,20 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$wipeDB",
     version: "2.0.8",
-    aliases: ["$deleteDB", "$clearDB"],
     description: "Wipes all the data stored in the database including cooldowns",
-    output: forgescript_1.ArgType.Json,
+    aliases: ["$deleteDB", "$clearDB"],
     unwrap: false,
     async execute(_ctx) {
-        await util_1.DataBase.wipe();
-        await util_1.DataBase.cdWipe();
+        await structures_1.DataBase.wipe();
+        await structures_1.DataBase.cdWipe();
         return this.success();
     },
 });

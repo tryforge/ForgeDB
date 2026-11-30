@@ -20,8 +20,8 @@ declare const _default: NativeFunction<[{
     name: string;
     rest: false;
     description: string;
-    type: ArgType.String;
+    type: ArgType.User;
     required: false;
-}], false>;
+}], false, true>;
 export default _default;
 //# sourceMappingURL=userCooldown.d.ts.map

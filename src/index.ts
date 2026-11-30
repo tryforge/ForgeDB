@@ -1,7 +1,17 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { Compiler, EventManager, ForgeClient, ForgeExtension, IExtendedCompilationResult } from "@tryforge/forgescript"
-import { DataBase, IDataBaseOptions } from "./util"
-import { DBCommandManager, IDBEvents } from "./structures"
 import { TypedEmitter } from "tiny-typed-emitter"
+import { DataBase } from "./structures"
+import { DBCommandManager } from "./managers"
+import type { IDBEvents } from "./handlers"
+import type { IDataBaseOptions } from "./types"
+import { version } from "../package.json"
+
+export const ForgeDBEventHandlerName = "ForgeDBEvents"
 
 export type TransformEvents<T> = {
     [P in keyof T]: T[P] extends any[] ? (...args: T[P]) => any : never
@@ -10,9 +20,9 @@ export type TransformEvents<T> = {
 export class ForgeDB extends ForgeExtension {
     public static defaults?: Record<PropertyKey, IExtendedCompilationResult | unknown>
 
-    name: string = "forge.db"
-    description: string = "A fast and reliable database extension for ForgeScript."
-    version: string = require("../package.json").version
+    name = "forge.db"
+    description = "A fast and reliable database extension for ForgeScript."
+    version = version
 
     public commands!: any
     public emitter = new TypedEmitter<TransformEvents<IDBEvents>>()
@@ -24,14 +34,14 @@ export class ForgeDB extends ForgeExtension {
     init(client: ForgeClient): void {
         this.commands = new DBCommandManager(client)
 
-        EventManager.load('ForgeDBEvents', __dirname + '/events')
+        EventManager.load(ForgeDBEventHandlerName, __dirname + "/events")
         this.load(__dirname + "/functions")
 
         new DataBase(this.emitter, this.options).init()
         client.db = DataBase
 
         if (this.options?.events?.length)
-            client.events.load("ForgeDBEvents", this.options.events)
+            client.events.load(ForgeDBEventHandlerName, this.options.events)
     }
 
     public variables(rec: Record<PropertyKey, unknown>) {
@@ -54,4 +64,5 @@ export class ForgeDB extends ForgeExtension {
         return obj
     }
 }
-export { DataBaseManager } from './util'
+
+export { DataBaseManager } from "./managers"

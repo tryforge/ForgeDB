@@ -1,5 +1,5 @@
 import { ArgType, NativeFunction } from "@tryforge/forgescript";
-import { VariableType } from "../../util";
+import { VariableType } from "../../types";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
@@ -31,6 +31,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Guild;
     required: false;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=deleteRecords.d.ts.map

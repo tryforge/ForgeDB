@@ -1,0 +1,1 @@
+{"version":3,"file":"resolveChannel.d.ts","sourceRoot":"","sources":["../../src/utils/resolveChannel.ts"],"names":[],"mappings":"AAKA,OAAO,KAAK,EAAE,OAAO,EAAE,MAAM,uBAAuB,CAAA;AACpD,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,YAAY,CAAA;AAE7C,MAAM,CAAC,OAAO,WAAW,GAAG,EAAE,OAAO,EAAE,OAAO,CAAC,EAAE,WAAW,GAAG,IAAI;;;SAOlE"}

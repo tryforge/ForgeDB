@@ -1,12 +1,17 @@
-import { ArgType, IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
 
 export default new NativeFunction({
     name: "$getUserVar",
     version: "2.0.0",
     description: "Retrieves the value of a specified variable for a user",
-    output: ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -20,7 +25,7 @@ export default new NativeFunction({
             name: "user ID",
             description: "The identifier of the user.",
             rest: false,
-            type: ArgType.String,
+            type: ArgType.User,
             required: false,
         },
         {
@@ -31,9 +36,12 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx, [name, user, def]) {
-        const data = await DataBase.get({ name, id: user ?? ctx.user!.id, type: "user" }).then((x) => x?.value)
+        const id = user?.id ?? ctx.user?.id
+        if (!id) return this.success()
+
+        const data = await DataBase.get({ type: "user", name, id }).then((x) => x?.value)
         if (data === null || data === undefined) {
             if (def) return this.successJSON(def)
             else if (ForgeDB.defaults && name in ForgeDB.defaults) {

@@ -1,0 +1,1 @@
+{"version":3,"file":"DBCommandManager.d.ts","sourceRoot":"","sources":["../../src/managers/DBCommandManager.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,kBAAkB,EAAE,MAAM,uBAAuB,CAAA;AAC1D,OAAO,EAAE,SAAS,EAAE,MAAM,4BAA4B,CAAA;AAGtD,qBAAa,gBAAiB,SAAQ,kBAAkB,CAAC,MAAM,SAAS,CAAC;IACrE,WAAW,SAA0B;CACxC"}

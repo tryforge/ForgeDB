@@ -1,1 +1,1 @@
-{"version":3,"file":"docgen.js","sourceRoot":"","sources":["../src/docgen.ts"],"names":[],"mappings":";;AAAA,uDAAwD;AAExD,IAAA,8BAAgB,EAAC,GAAG,SAAS,YAAY,EAAE,WAAW,EAAE,eAAe,EAAE,SAAS,EAAE,SAAS,EAAE,GAAG,SAAS,SAAS,CAAC,CAAA"}
+{"version":3,"file":"docgen.js","sourceRoot":"","sources":["../src/docgen.ts"],"names":[],"mappings":";AAAA;;;EAGE;;AAEF,uDAAwD;AACxD,wBAA2C;AAE3C,IAAA,8BAAgB,EACZ,GAAG,SAAS,YAAY,EACxB,WAAW,EACX,0BAAuB,EACvB,SAAS,EACT,SAAS,EACT,GAAG,SAAS,SAAS,CACxB,CAAA"}

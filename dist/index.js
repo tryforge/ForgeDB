@@ -1,16 +1,22 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DataBaseManager = exports.ForgeDB = void 0;
+exports.DataBaseManager = exports.ForgeDB = exports.ForgeDBEventHandlerName = void 0;
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("./util");
-const structures_1 = require("./structures");
 const tiny_typed_emitter_1 = require("tiny-typed-emitter");
+const structures_1 = require("./structures");
+const managers_1 = require("./managers");
+const package_json_1 = require("../package.json");
+exports.ForgeDBEventHandlerName = "ForgeDBEvents";
 class ForgeDB extends forgescript_1.ForgeExtension {
     options;
     static defaults;
     name = "forge.db";
     description = "A fast and reliable database extension for ForgeScript.";
-    version = require("../package.json").version;
+    version = package_json_1.version;
     commands;
     emitter = new tiny_typed_emitter_1.TypedEmitter();
     constructor(options) {
@@ -18,13 +24,13 @@ class ForgeDB extends forgescript_1.ForgeExtension {
         this.options = options;
     }
     init(client) {
-        this.commands = new structures_1.DBCommandManager(client);
-        forgescript_1.EventManager.load('ForgeDBEvents', __dirname + '/events');
+        this.commands = new managers_1.DBCommandManager(client);
+        forgescript_1.EventManager.load(exports.ForgeDBEventHandlerName, __dirname + "/events");
         this.load(__dirname + "/functions");
-        new util_1.DataBase(this.emitter, this.options).init();
-        client.db = util_1.DataBase;
+        new structures_1.DataBase(this.emitter, this.options).init();
+        client.db = structures_1.DataBase;
         if (this.options?.events?.length)
-            client.events.load("ForgeDBEvents", this.options.events);
+            client.events.load(exports.ForgeDBEventHandlerName, this.options.events);
     }
     variables(rec) {
         ForgeDB.variables(rec);
@@ -46,6 +52,6 @@ class ForgeDB extends forgescript_1.ForgeExtension {
     }
 }
 exports.ForgeDB = ForgeDB;
-var util_2 = require("./util");
-Object.defineProperty(exports, "DataBaseManager", { enumerable: true, get: function () { return util_2.DataBaseManager; } });
+var managers_2 = require("./managers");
+Object.defineProperty(exports, "DataBaseManager", { enumerable: true, get: function () { return managers_2.DataBaseManager; } });
 //# sourceMappingURL=index.js.map

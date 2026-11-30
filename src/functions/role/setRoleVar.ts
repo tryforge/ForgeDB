@@ -1,10 +1,16 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$setRoleVar",
     version: "2.0.0",
     description: "Sets a role's value in a variable",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -16,7 +22,7 @@ export default new NativeFunction({
         },
         {
             name: "value",
-            description: "The value",
+            description: "The value to set",
             rest: false,
             required: true,
             type: ArgType.String,
@@ -29,9 +35,8 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    brackets: true,
     async execute(_ctx, [name, value, role]) {
-        await DataBase.set({ name, id: role.id, value, type: "role", guildId: role.guild.id })
+        await DataBase.set({ type: "role", name, id: role.id, value, guildId: role.guild.id })
         return this.success()
     },
 })

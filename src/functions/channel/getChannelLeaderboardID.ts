@@ -1,5 +1,11 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase, SortType } from "../../util"
+import { DataBase } from "../../structures"
+import { SortType } from "../../types"
 
 export default new NativeFunction({
     name: "$getChannelLeaderboardID",
@@ -30,10 +36,17 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    output: ArgType.User,
+    output: ArgType.Channel,
     async execute(ctx, [name, sortType, pos]) {
-        const data = await DataBase.find({ name, type: "channel", guildId: ctx.guild!.id })
-        const channel = data.sort((x, y) => (sortType === SortType.asc ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value)))[pos - 1]
+        if (!ctx.guild) return this.success()
+
+        const data = await DataBase.find({ type: "channel", name, guildId: ctx.guild.id })
+        const channel = data.sort((x, y) => (
+            sortType === SortType.asc
+                ? Number(x.value) - Number(y.value)
+                : Number(y.value) - Number(x.value)
+        ))[pos - 1]
+
         return this.success(channel?.id)
     },
 })

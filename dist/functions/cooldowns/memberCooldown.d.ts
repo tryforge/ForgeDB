@@ -28,6 +28,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Guild;
     required: false;
-}], false>;
+}], false, true>;
 export default _default;
 //# sourceMappingURL=memberCooldown.d.ts.map

@@ -1,7 +1,11 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$setMemberVar",
     version: "2.0.0",
@@ -26,8 +30,9 @@ exports.default = new forgescript_1.NativeFunction({
             name: "member ID",
             description: "The ID of the member",
             rest: false,
-            type: forgescript_1.ArgType.String,
+            type: forgescript_1.ArgType.Member,
             required: false,
+            pointer: 3
         },
         {
             name: "guild ID",
@@ -39,7 +44,11 @@ exports.default = new forgescript_1.NativeFunction({
     ],
     brackets: true,
     async execute(ctx, [name, value, member, guild]) {
-        await util_1.DataBase.set({ name, id: member ?? ctx.member.id, value, type: "member", guildId: guild?.id ?? ctx.guild.id });
+        const id = member?.id ?? ctx.member?.id;
+        const guildId = guild?.id ?? ctx.guild?.id;
+        if (!id || !guildId)
+            return this.success();
+        await structures_1.DataBase.set({ type: "member", name, id, value, guildId });
         return this.success();
     },
 });

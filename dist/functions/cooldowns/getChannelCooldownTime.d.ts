@@ -9,8 +9,8 @@ declare const _default: NativeFunction<[{
     name: string;
     description: string;
     rest: false;
-    type: ArgType.Guild;
+    type: ArgType.Channel;
     required: false;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=getChannelCooldownTime.d.ts.map

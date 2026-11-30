@@ -1,11 +1,16 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$getMemberLeaderboardLength",
     version: "2.0.0",
     description: "Retrieves the length of a member leaderboard",
-    output: ArgType.Number,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -37,11 +42,15 @@ export default new NativeFunction({
             required: false,
         },
     ],
-    brackets: true,
+    output: ArgType.Number,
     async execute(ctx, [name, guild, length, decimals]) {
-        const data = await DataBase.find({ name, type: "member", guildId: guild?.id ?? ctx.guild!.id })
+        const guildId = guild?.id ?? ctx.guild?.id
+        if (!guildId) return this.success(0)
+
+        const data = await DataBase.find({ type: "member", name, guildId })
         data.sort((a, b) => parseInt(a.value) - parseInt(b.value))
         const number = data.length / (length ?? 1)
+
         return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number)
     },
 })

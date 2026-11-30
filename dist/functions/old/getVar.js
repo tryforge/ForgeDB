@@ -1,13 +1,17 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
+const structures_1 = require("../../structures");
 const __1 = require("../..");
-const util_1 = require("../../util");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getVar",
     version: "1.0.0",
     description: "Returns an identifier's value in a variable",
-    output: forgescript_1.ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -32,13 +36,9 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.String,
         },
     ],
-    brackets: true,
+    output: forgescript_1.ArgType.Unknown,
     async execute(ctx, [name, id, def]) {
-        const data = await util_1.DataBase.get({
-            type: "old",
-            id,
-            name,
-        }).then((x) => x?.value);
+        const data = await structures_1.DataBase.get({ type: "old", name, id }).then((x) => x?.value);
         if (data === null || data === undefined) {
             if (def)
                 return this.successJSON(def);

@@ -1,12 +1,17 @@
-import { ArgType, IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
 
 export default new NativeFunction({
     name: "$getGlobalVar",
     version: "2.0.0",
     description: "Retrieves the value of a variable associated with a global",
-    output: ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -24,9 +29,9 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx, [name, def]) {
-        const data = await DataBase.get({ name, type: "custom" }).then((x) => x?.value)
+        const data = await DataBase.get({ type: "custom", name }).then((x) => x?.value)
         if (data === null || data === undefined) {
             if (def) return this.successJSON(def)
             else if (ForgeDB.defaults && name in ForgeDB.defaults) {

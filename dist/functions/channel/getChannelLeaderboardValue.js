@@ -1,13 +1,22 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
+const types_1 = require("../../types");
+const resolveChannel_1 = __importDefault(require("../../utils/resolveChannel"));
 exports.default = new forgescript_1.NativeFunction({
     name: "$getChannelLeaderboardValue",
     version: "2.0.0",
     description: "Fetches the position of a channel in the leaderboard of a variable",
     aliases: ["$getChannelLeaderboardPosition"],
-    output: forgescript_1.ArgType.Number,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -22,7 +31,7 @@ exports.default = new forgescript_1.NativeFunction({
             description: "The sort order for the leaderboard, either ascending (asc) or descending (desc)",
             rest: false,
             type: forgescript_1.ArgType.Enum,
-            enum: util_1.SortType,
+            enum: types_1.SortType,
         },
         {
             name: "channel ID",
@@ -32,10 +41,17 @@ exports.default = new forgescript_1.NativeFunction({
             required: false,
         },
     ],
-    brackets: true,
+    output: forgescript_1.ArgType.Number,
     async execute(ctx, [name, sortType, channel]) {
-        const data = await util_1.DataBase.find({ name, type: "channel", guildId: channel?.guild.id ?? ctx.guild?.id });
-        const index = data.sort((x, y) => (sortType === util_1.SortType.asc ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value))).findIndex((s) => s.id === (channel ?? ctx.channel?.id));
+        const obj = (0, resolveChannel_1.default)(ctx, channel);
+        if (!obj?.guildId)
+            return this.success(0);
+        const data = await structures_1.DataBase.find({ type: "channel", name, guildId: obj.guildId });
+        const index = data
+            .sort((x, y) => (sortType === types_1.SortType.asc
+            ? Number(x.value) - Number(y.value)
+            : Number(y.value) - Number(x.value)))
+            .findIndex((s) => s.id === obj.id);
         return this.success(index + 1);
     },
 });

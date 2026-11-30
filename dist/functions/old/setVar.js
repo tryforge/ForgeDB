@@ -1,11 +1,16 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$setVar",
     version: "1.0.0",
     description: "Sets an identifier's value in a variable",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -24,20 +29,14 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "value",
-            description: "The value",
+            description: "The value to set",
             rest: false,
             required: true,
             type: forgescript_1.ArgType.String,
         },
     ],
-    brackets: true,
     async execute(_ctx, [name, id, value]) {
-        await util_1.DataBase.set({
-            value,
-            name,
-            type: "old",
-            id,
-        });
+        await structures_1.DataBase.set({ type: "old", name, id, value });
         return this.success();
     },
 });

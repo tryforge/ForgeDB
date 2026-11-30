@@ -1,11 +1,17 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { BaseGuildTextChannel } from "discord.js"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
+import resolveChannel from "../../utils/resolveChannel"
 
 export default new NativeFunction({
     name: "$setChannelVar",
     version: "2.0.0",
     description: "Assigns a value to a variable associated with a channel",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -24,15 +30,15 @@ export default new NativeFunction({
         },
         {
             name: "channel ID",
-            description: "The channel ID for which to set the variable value",
+            description: "The channel for which to set the variable value",
             rest: false,
             type: ArgType.Channel,
             required: false,
         },
     ],
-    brackets: true,
     async execute(ctx, [name, value, channel]) {
-        await DataBase.set({ name, id: channel?.id ?? ctx.channel!.id, value, type: "channel", guildId: (channel as BaseGuildTextChannel)?.guild.id ?? ctx.guild?.id })
+        const obj = resolveChannel(ctx, channel)
+        if (obj) await DataBase.set({ type: "channel", name, value, ...obj })
         return this.success()
     },
 })

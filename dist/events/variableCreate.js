@@ -1,22 +1,32 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
+const DBEventHandler_1 = require("../handlers/DBEventHandler");
+const structures_1 = require("../structures");
 const __1 = require("..");
-const eventManager_1 = require("../structures/eventManager");
-exports.default = new eventManager_1.DBEventHandler({
+exports.default = new DBEventHandler_1.DBEventHandler({
     name: "variableCreate",
     version: "2.0.0",
-    description: "This event is triggered when a new variable gets created.",
-    listener(extras) {
+    description: "This event is triggered when a new variable is created",
+    listener({ data }) {
         const commands = this.getExtension(__1.ForgeDB, true).commands.get("variableCreate");
         for (const command of commands) {
-            forgescript_1.Interpreter.run({
+            const ctx = new structures_1.Context({
                 obj: {},
-                client: this,
                 command,
+                client: this,
+                states: {
+                    recordData: {
+                        new: data
+                    }
+                },
                 data: command.compiled.code,
-                extras,
             });
+            forgescript_1.Interpreter.run(ctx);
         }
     },
 });

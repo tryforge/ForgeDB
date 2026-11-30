@@ -1,10 +1,16 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$setUserVar",
     version: "2.0.0",
     description: "Sets a user's value in a variable",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -25,13 +31,13 @@ export default new NativeFunction({
             name: "user ID",
             description: "The user id of the variable",
             rest: false,
-            type: ArgType.String,
+            type: ArgType.User,
             required: false,
         },
     ],
-    brackets: true,
     async execute(ctx, [name, value, user]) {
-        await DataBase.set({ name, id: user ?? ctx.user!.id, value, type: "user" })
+        const id = user?.id ?? ctx.user?.id
+        if (id) await DataBase.set({ type: "user", name, id, value })
         return this.success()
     },
 })

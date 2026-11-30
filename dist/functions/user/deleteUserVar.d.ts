@@ -9,8 +9,8 @@ declare const _default: NativeFunction<[{
     name: string;
     description: string;
     rest: false;
-    type: ArgType.String;
+    type: ArgType.User;
     required: false;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=deleteUserVar.d.ts.map

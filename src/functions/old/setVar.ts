@@ -1,10 +1,16 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$setVar",
     version: "1.0.0",
     description: "Sets an identifier's value in a variable",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -23,21 +29,14 @@ export default new NativeFunction({
         },
         {
             name: "value",
-            description: "The value",
+            description: "The value to set",
             rest: false,
             required: true,
             type: ArgType.String,
         },
     ],
-    brackets: true,
     async execute(_ctx, [name, id, value]) {
-        await DataBase.set({
-            value,
-            name,
-            type: "old",
-            id,
-        })
-
+        await DataBase.set({ type: "old", name, id, value })
         return this.success()
     },
 })

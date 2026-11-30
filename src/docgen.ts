@@ -1,3 +1,16 @@
-import { generateMetadata } from "@tryforge/forgescript" 
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 
-generateMetadata(`${__dirname}/functions`, "functions", "ForgeDBEvents", undefined, undefined, `${__dirname}/events`)
+import { generateMetadata } from "@tryforge/forgescript"
+import { ForgeDBEventHandlerName } from "."
+
+generateMetadata(
+    `${__dirname}/functions`,
+    "functions",
+    ForgeDBEventHandlerName,
+    undefined,
+    undefined,
+    `${__dirname}/events`
+)

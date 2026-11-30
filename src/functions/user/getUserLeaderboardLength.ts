@@ -1,11 +1,16 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$getUserLeaderboardLength",
     version: "2.0.0",
     description: "Returns the length of a user leaderboard",
-    output: ArgType.Number,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -24,15 +29,15 @@ export default new NativeFunction({
         },
         {
             name: "decimals",
-            description: "Return decimals for more accurate results, default: false",
+            description: "Whether to return decimals for more accurate results (default: false)",
             rest: false,
             type: ArgType.Boolean,
             required: false,
         },
     ],
-    brackets: true,
+    output: ArgType.Number,
     async execute(_ctx, [name, length, decimals]) {
-        const data = await DataBase.find({ name, type: "user" })
+        const data = await DataBase.find({ type: "user", name })
         data.sort((a, b) => parseInt(a.value) - parseInt(b.value))
         const number = data.length / (length ?? 1)
         return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number)

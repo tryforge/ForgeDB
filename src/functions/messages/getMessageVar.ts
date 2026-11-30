@@ -1,12 +1,17 @@
-import { ArgType, IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
 
 export default new NativeFunction({
     name: "$getMessageVar",
     version: "2.0.0",
     description: "Returns a variable's value of a message",
-    output: ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -31,9 +36,12 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx, [name, message, def]) {
-        const data = await DataBase.get({ name, id: message ?? ctx.message!.id, type: "message" }).then((x) => x?.value)
+        const id = message ?? ctx.message?.id
+        if (!id) return this.success()
+
+        const data = await DataBase.get({ type: "message", name, id }).then((x) => x?.value)
         if (data === null || data === undefined) {
             if (def) return this.successJSON(def)
             else if (ForgeDB.defaults && name in ForgeDB.defaults) {

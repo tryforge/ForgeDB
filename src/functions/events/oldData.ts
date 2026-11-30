@@ -1,24 +1,29 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataType, RecordData } from "../../util"
+import { RecordProperty } from "../../types"
 
 export default new NativeFunction({
     name: "$oldData",
     version: "2.0.0",
-    description: "Retrieves the old data that has been updated for a record during an update event",
+    description: "Retrieves old data from an event whose context was a record instance",
+    brackets: true,
     unwrap: true,
     args: [
         {
-            name: "type",
-            description: "The type of data you want to retrieve",
+            name: "property",
+            description: "The property to return",
             rest: false,
             type: ArgType.Enum,
-            enum: DataType,
+            enum: RecordProperty,
             required: true,
         },
     ],
-    brackets: true,
-    async execute(ctx, [type]) {
-        //@ts-ignore
-        return this.success((ctx.runtime.extras as { oldData: RecordData }).oldData[DataType[type].toString()])
+    output: ArgType.Unknown,
+    execute(ctx, [prop]) {
+        return this.success(ctx.extendedStates?.recordData?.old?.[prop])
     },
 })

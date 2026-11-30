@@ -1,5 +1,10 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$deleteVar",
@@ -24,11 +29,7 @@ export default new NativeFunction({
         },
     ],
     async execute(_ctx, [name, id]) {
-        await DataBase.delete({
-            type: "old",
-            id,
-            name,
-        })
+        await DataBase.delete({ type: "old", name, id })
         return this.success()
     },
 })

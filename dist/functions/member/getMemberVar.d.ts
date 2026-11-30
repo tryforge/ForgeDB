@@ -9,7 +9,7 @@ declare const _default: NativeFunction<[{
     name: string;
     description: string;
     rest: false;
-    type: ArgType.String;
+    type: ArgType.User;
     required: false;
 }, {
     name: string;
@@ -23,6 +23,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     required: false;
     type: ArgType.String;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=getMemberVar.d.ts.map

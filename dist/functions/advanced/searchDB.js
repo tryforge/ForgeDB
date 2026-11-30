@@ -1,67 +1,72 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const types_1 = require("../../types");
+const structures_1 = require("../../structures");
 const typeorm_1 = require("typeorm");
 exports.default = new forgescript_1.NativeFunction({
     name: "$searchDB",
     aliases: ["$searchRecords", "$searchDataBase"],
     version: "2.0.0",
-    description: "Retrieves variables associated with your inputs.",
-    output: forgescript_1.ArgType.Unknown,
+    description: "Retrieves variables associated with your inputs",
+    brackets: true,
     unwrap: true,
     args: [
         {
             name: "name",
-            description: "The name of the variable from which you want to retrieve the value.",
+            description: "The name of the variable from which you want to retrieve the value",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: false,
         },
         {
             name: "id",
-            description: "The unique identifier of the user, guild, channel, or any other type.",
+            description: "The unique identifier of the user, guild, channel, or any other type",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: false,
         },
         {
             name: "type",
-            description: "The type or category of the variable.",
+            description: "The type or category of the variable",
             rest: false,
             type: forgescript_1.ArgType.Enum,
-            enum: util_1.VariableType,
+            enum: types_1.VariableType,
             required: false,
         },
         {
             name: "value",
-            description: "The value associated with the variable.",
+            description: "The value associated with the variable",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: false,
         },
         {
             name: "guild ID",
-            description: "The unique identifier of the guild to which the member, channel, or role belongs.",
+            description: "The unique identifier of the guild to which the member, channel, or role belongs",
             rest: false,
             type: forgescript_1.ArgType.Guild,
             required: false,
         },
     ],
-    brackets: true,
+    output: forgescript_1.ArgType.Json,
     async execute(_ctx, [name, id, type, value, guild]) {
         let search = {};
         if (name)
-            search = { ...search, name: (0, typeorm_1.Like)(name) };
+            search = { name: (0, typeorm_1.Like)(name) };
         if (id)
             search = { ...search, id };
         if (type)
-            search = { ...search, type: util_1.VariableType[type]?.toString() };
+            search = { ...search, type: types_1.VariableType[type]?.toString() };
         if (value)
             search = { ...search, value: (0, typeorm_1.Like)(value) };
         if (guild)
             search = { ...search, guildId: guild.id };
-        return this.successJSON(await util_1.DataBase.find({ ...search }));
+        return this.successJSON(await structures_1.DataBase.find({ ...search }));
     },
 });
 //# sourceMappingURL=searchDB.js.map

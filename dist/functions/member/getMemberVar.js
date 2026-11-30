@@ -1,7 +1,11 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 const __1 = require("../..");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getMemberVar",
@@ -21,7 +25,7 @@ exports.default = new forgescript_1.NativeFunction({
             name: "member ID",
             description: "The member ID for which to retrieve the variable value",
             rest: false,
-            type: forgescript_1.ArgType.String,
+            type: forgescript_1.ArgType.User,
             required: false,
         },
         {
@@ -41,7 +45,11 @@ exports.default = new forgescript_1.NativeFunction({
     ],
     brackets: true,
     async execute(ctx, [name, member, guild, def]) {
-        const data = await util_1.DataBase.get({ name, id: member ?? ctx.member.id, type: "member", guildId: guild?.id ?? ctx.guild.id }).then((x) => x?.value);
+        const id = member?.id ?? ctx.member?.id;
+        const guildId = guild?.id ?? ctx.guild?.id;
+        if (!id || !guildId)
+            return this.success();
+        const data = await structures_1.DataBase.get({ type: "member", name, id, guildId }).then((x) => x?.value);
         if (data === null || data === undefined) {
             if (def)
                 return this.successJSON(def);

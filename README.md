@@ -1,11 +1,15 @@
-<p align="center"><img src="https://cdn.discordapp.com/emojis/1185683362334134362.png?size=1024" alt="ForgeDB logo"></p>
-<h1 align="center">ForgeDB</h1><p align="center">An advanced DataBase extension for ForgeScript powered apps.</p>
+<p align="center">
+    <img src="https://raw.githubusercontent.com/tryforge/ForgeDB/main/assets/ForgeDB.png" alt="ForgeDB">
+</p>
+<h1 align="center">ForgeDB</h1>
+<p align="center">An advanced DataBase extension for ForgeScript powered Apps.</p>
 
 <p align="center">
 <a href="https://github.com/tryforge/ForgeDB/"><img src="https://img.shields.io/github/package-json/v/tryforge/ForgeDB/main?label=@tryforge/forge.db&color=5c16d4" alt="@tryforge/forge.db"></a>
 <a href="https://github.com/tryforge/ForgeScript/"><img src="https://img.shields.io/github/package-json/v/tryforge/ForgeScript/main?label=@tryforge/forgescript&color=5c16d4" alt="@tryforge/forgescript"></a>
-<a href="https://discord.gg/hcJgjzPvqb"><img src="https://img.shields.io/discord/739934735387721768?logo=discord" alt="Discord"></a>
+<a href="https://discord.gg/hcJgjzPvqb"><img src="https://img.shields.io/discord/997899472610795580?logo=discord" alt="Discord"></a>
 </p>
+
 <h2 align="center">Contents</h2>
 
 1. Installation
@@ -26,6 +30,7 @@ npm i @tryforge/forge.db sqlite3
 ```
 2. Now, in your client initialization:
 ```js
+const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
 /* I'm assuming that the client can be an app or anything else */
@@ -46,6 +51,7 @@ npm i @tryforge/forge.db mongodb
 ```
 2. Now, in your client initialization:
 ```js
+const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
 // I'm assuming that the client, can be an app or anything else
@@ -89,6 +95,7 @@ npm i @tryforge/forge.db
     ```
 3. Now that you have installed your preferred DB package, now you have to connect it with ForgeDB and ForgeScript:
 ```js
+const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
 // I'm assuming that the client, can be an app or anything else
@@ -118,6 +125,7 @@ Congratulations, you have now successfully connected your DB with ForgeDB and yo
 - How to use them?
  > Now when you finish configuring your database, you will have to head over to main file of your client and you will have to type this:
 ```js
+const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
 const db = new ForgeDB({
@@ -140,12 +148,13 @@ db.commands.add({
 <h2 align="center">Credits</h2>
 
 *Thanks for reading till the end and using ForgeDB ;)* <br>
-This package was made by with love [aggelos](https://discord.com/users/637648484979441706), an awesome man who develops cool ForgeScript extensions.
+This package was made with love by [Aggelos](https://discord.com/users/637648484979441706), an awesome man who develops cool ForgeScript extensions.
 
-Contributor | Contribution | Conatct
--|-|-
-Aggelos|Main developer|[Discord](https://discord.com/users/637648484979441706) [GitHub](https://github.com/aggelos-007)
-Aditya|Descriptions for functions|[Discord](https://discord.com/users/903681538842054686) [GitHub](https://github.com/clyders)
-Aurea| Made this cool readme|[Discord](https://discord.com/users/976413539076026388) [GitHub](https://github.com/aurea6)
-Aayush|Fixed grammatical and spelling mistakes|[Discord](https://discord.com/users/1077766221929402378) [GitHub](https://github.com/aayush117)
-Koomball|Improved Readme file|[Discord](https://discord.com/users/1095378481237475409) [GitHub](https://github.com/koomball)
+| Contributor | Contribution | Conatct |
+| :-: | :-: | :-: |
+| Aggelos | Main developer | [Discord](https://discord.com/users/637648484979441706), [GitHub](https://github.com/aggelos-007) |
+| Nicky | Co-developer | [Discord](https://discord.com/users/729343563401265193), [GitHub](https://github.com/xNickyDev) |
+| Aditya | Descriptions for functions | [Discord](https://discord.com/users/903681538842054686), [GitHub](https://github.com/clyders) |
+| Aurea | Made this cool ReadMe | [Discord](https://discord.com/users/976413539076026388), [GitHub](https://github.com/aurea6) |
+| Aayush | Fixed grammatical and spelling mistakes | [Discord](https://discord.com/users/1077766221929402378), [GitHub](https://github.com/aayush117) |
+| Koomball | Improved ReadMe file | [Discord](https://discord.com/users/1095378481237475409), [GitHub](https://github.com/koomball) |

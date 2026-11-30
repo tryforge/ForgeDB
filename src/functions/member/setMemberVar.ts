@@ -1,5 +1,10 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$setMemberVar",
@@ -25,8 +30,9 @@ export default new NativeFunction({
             name: "member ID",
             description: "The ID of the member",
             rest: false,
-            type: ArgType.String,
+            type: ArgType.Member,
             required: false,
+            pointer: 3
         },
         {
             name: "guild ID",
@@ -38,7 +44,11 @@ export default new NativeFunction({
     ],
     brackets: true,
     async execute(ctx, [name, value, member, guild]) {
-        await DataBase.set({ name, id: member ?? ctx.member!.id, value, type: "member", guildId: guild?.id ?? ctx.guild!.id })
+        const id = member?.id ?? ctx.member?.id
+        const guildId = guild?.id ?? ctx.guild?.id
+        if (!id || !guildId) return this.success()
+
+        await DataBase.set({ type: "member", name, id, value, guildId })
         return this.success()
     },
 })

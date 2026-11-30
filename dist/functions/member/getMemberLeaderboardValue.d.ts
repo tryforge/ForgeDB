@@ -1,5 +1,5 @@
 import { ArgType, NativeFunction } from "@tryforge/forgescript";
-import { SortType } from "../../util";
+import { SortType } from "../../types";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
@@ -24,6 +24,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Guild;
     required: false;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=getMemberLeaderboardValue.d.ts.map

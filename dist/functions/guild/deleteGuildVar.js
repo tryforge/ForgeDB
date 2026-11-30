@@ -1,7 +1,11 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$deleteGuildVar",
     version: "2.0.0",
@@ -12,21 +16,23 @@ exports.default = new forgescript_1.NativeFunction({
     args: [
         {
             name: "name",
-            description: "The name of the variable from which to remove the value",
+            description: "The name of the variable",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: true,
         },
         {
             name: "guild ID",
-            description: "The identifier of the value",
+            description: "The guild ID for which to delete the variable value",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: false,
         },
     ],
     async execute(ctx, [name, guild]) {
-        await util_1.DataBase.delete({ name, id: guild ?? ctx.guild.id, type: "guild" });
+        const id = guild ?? ctx.guild?.id;
+        if (id)
+            await structures_1.DataBase.delete({ type: "guild", name, id });
         return this.success();
     },
 });

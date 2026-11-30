@@ -1,7 +1,11 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getMemberCooldownTime",
     version: "2.0.0",
@@ -12,7 +16,7 @@ exports.default = new forgescript_1.NativeFunction({
     args: [
         {
             name: "name",
-            description: "The name of the command you are trying to check the cooldown",
+            description: "The name of the member cooldown",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: true,
@@ -32,8 +36,11 @@ exports.default = new forgescript_1.NativeFunction({
             required: false,
         },
     ],
-    async execute(ctx, [name, id, guild]) {
-        return this.success((await util_1.DataBase.cdTimeLeft(util_1.DataBase.make_cdIdentifier({ name: `${name}-${guild?.id ?? ctx.guild?.id}`, id: id?.id ?? ctx.member?.id }))).left);
+    async execute(ctx, [name, member, guild]) {
+        return this.success((await structures_1.DataBase.cdTimeLeft(structures_1.DataBase.make_cdIdentifier({
+            name: `${name}-${guild?.id ?? ctx.guild?.id}`,
+            id: member?.id ?? ctx.member?.id
+        }))).left);
     },
 });
 //# sourceMappingURL=getMemberCooldown.js.map

@@ -1,5 +1,5 @@
 import { ArgType, NativeFunction } from "@tryforge/forgescript";
-import { SortType } from "../../util";
+import { SortType } from "../../types";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
@@ -51,6 +51,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.String;
     required: false;
-}], false>;
+}], false, true>;
 export default _default;
 //# sourceMappingURL=channelLeaderboard.d.ts.map

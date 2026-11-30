@@ -1,26 +1,30 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const types_1 = require("../../types");
 exports.default = new forgescript_1.NativeFunction({
     name: "$oldData",
     version: "2.0.0",
-    description: "Retrieves the old data that has been updated for a record during an update event",
+    description: "Retrieves old data from an event whose context was a record instance",
+    brackets: true,
     unwrap: true,
     args: [
         {
-            name: "type",
-            description: "The type of data you want to retrieve",
+            name: "property",
+            description: "The property to return",
             rest: false,
             type: forgescript_1.ArgType.Enum,
-            enum: util_1.DataType,
+            enum: types_1.RecordProperty,
             required: true,
         },
     ],
-    brackets: true,
-    async execute(ctx, [type]) {
-        //@ts-ignore
-        return this.success(ctx.runtime.extras.oldData[util_1.DataType[type].toString()]);
+    output: forgescript_1.ArgType.Unknown,
+    execute(ctx, [prop]) {
+        return this.success(ctx.extendedStates?.recordData?.old?.[prop]);
     },
 });
 //# sourceMappingURL=oldData.js.map

@@ -1,5 +1,10 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$getGlobalCooldownTime",
@@ -11,7 +16,7 @@ export default new NativeFunction({
     args: [
         {
             name: "name",
-            description: "The name of the command you are trying to check the cooldown",
+            description: "The name of the global cooldown",
             rest: false,
             type: ArgType.String,
             required: true,

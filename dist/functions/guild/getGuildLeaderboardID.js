@@ -1,7 +1,12 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
+const types_1 = require("../../types");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getGuildLeaderboardID",
     version: "2.1.0",
@@ -22,7 +27,7 @@ exports.default = new forgescript_1.NativeFunction({
             description: "The sort order for the leaderboard, either ascending (asc) or descending (desc)",
             rest: false,
             type: forgescript_1.ArgType.Enum,
-            enum: util_1.SortType,
+            enum: types_1.SortType,
         },
         {
             name: "position",
@@ -33,9 +38,11 @@ exports.default = new forgescript_1.NativeFunction({
         },
     ],
     output: forgescript_1.ArgType.Guild,
-    async execute(ctx, [name, sortType, pos]) {
-        const data = await util_1.DataBase.find({ name, type: "guild" });
-        const guild = data.sort((x, y) => (sortType === util_1.SortType.asc ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value)))[pos - 1];
+    async execute(_ctx, [name, sortType, pos]) {
+        const data = await structures_1.DataBase.find({ type: "guild", name });
+        const guild = data.sort((x, y) => (sortType === types_1.SortType.asc
+            ? Number(x.value) - Number(y.value)
+            : Number(y.value) - Number(x.value)))[pos - 1];
         return this.success(guild?.id);
     },
 });

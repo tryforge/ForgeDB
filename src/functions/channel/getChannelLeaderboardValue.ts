@@ -1,13 +1,19 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { BaseGuildTextChannel } from "discord.js"
-import { DataBase, SortType } from "../../util"
+import { DataBase } from "../../structures"
+import { SortType } from "../../types"
+import resolveChannel from "../../utils/resolveChannel"
 
 export default new NativeFunction({
     name: "$getChannelLeaderboardValue",
     version: "2.0.0",
     description: "Fetches the position of a channel in the leaderboard of a variable",
     aliases: ["$getChannelLeaderboardPosition"],
-    output: ArgType.Number,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -32,10 +38,20 @@ export default new NativeFunction({
             required: false,
         },
     ],
-    brackets: true,
+    output: ArgType.Number,
     async execute(ctx, [name, sortType, channel]) {
-        const data = await DataBase.find({ name, type: "channel", guildId: (channel as BaseGuildTextChannel)?.guild.id ?? ctx.guild?.id })
-        const index = data.sort((x, y) => (sortType === SortType.asc ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value))).findIndex((s) => s.id === (channel ?? ctx.channel?.id))
+        const obj = resolveChannel(ctx, channel)
+        if (!obj?.guildId) return this.success(0)
+
+        const data = await DataBase.find({ type: "channel", name, guildId: obj.guildId })
+        const index = data
+            .sort((x, y) => (
+                sortType === SortType.asc
+                    ? Number(x.value) - Number(y.value)
+                    : Number(y.value) - Number(x.value)
+            ))
+            .findIndex((s) => s.id === obj.id)
+
         return this.success(index + 1)
     },
 })

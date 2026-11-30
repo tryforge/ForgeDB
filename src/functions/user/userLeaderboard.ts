@@ -1,5 +1,11 @@
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction, Return } from "@tryforge/forgescript"
-import { DataBase, SortType } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
+import { SortType } from "../../types"
 
 export default new NativeFunction({
     name: "$userLeaderboard",
@@ -57,36 +63,29 @@ export default new NativeFunction({
         },
         {
             name: "code",
-            description: "Code to execute for each row. Remember to use $return, otherwise it will not return anything.",
+            description: "The code to execute for each row. Remember to use $return, otherwise it will not return anything",
             rest: false,
             type: ArgType.String,
             required: false,
         },
     ],
     async execute(ctx) {
-        const [name, sortType, max, page, separator, valueVariable, positionVariable, code] = this.data.fields as IExtendedCompiledFunctionField[]
+        const code = this.data.fields.at(-1) as IExtendedCompiledFunctionField
 
-        const nameV = (await this["resolveCode"](ctx, name)) as Return
-        if (!this["isValidReturnType"](nameV)) return nameV
+        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6)
+        if (!this["isValidReturnType"](rt)) return rt
+        const [name, sortType, max, page, sep, valueVar, positionVar] = args
 
-        const sortTypeV = (await this["resolveCode"](ctx, sortType)) as Return
-        if (!this["isValidReturnType"](sortTypeV)) return sortTypeV
-
-        const maxV = (await this["resolveCode"](ctx, max)) as Return
-        if (!this["isValidReturnType"](maxV)) return maxV
-
-        const pageV = (await this["resolveCode"](ctx, page)) as Return
-        if (!this["isValidReturnType"](pageV)) return pageV
-
-        const separatorV = (await this["resolveCode"](ctx, separator)) as Return
-        if (!this["isValidReturnType"](separatorV)) return separatorV
-
-        const limit = Number(maxV.value) || 10
-        const pag = Number(pageV.value) || 1
+        const limit = Number(max) || 10
+        const pag = Number(page) || 1
 
         const elements = new Array<string>()
-        const rows = await DataBase.find({ name: nameV.value as string, type: "user" })
-            .then((x) => x.sort((x, y) => (sortTypeV?.value === "asc" ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value))))
+        const rows = await DataBase.find({ name, type: "user" })
+            .then((x) => x.sort((x, y) => (
+                sortType === SortType.asc
+                    ? Number(x.value) - Number(y.value)
+                    : Number(y.value) - Number(x.value)
+            )))
             .then((x) => x.slice(pag * limit - limit, pag * limit))
 
         for (let i = 0, len = rows.length; i < len; i++) {
@@ -95,13 +94,13 @@ export default new NativeFunction({
             const username = ctx.client.users.cache.get(row.id)?.username
 
             const info = { username, ...row }
-            ctx.setEnvironmentKey(positionVariable?.value || "", index)
-            ctx.setEnvironmentKey(valueVariable?.value || "", info)
+            ctx.setEnvironmentKey(positionVar || "", index)
+            ctx.setEnvironmentKey(valueVar || "", info)
             if (!code) elements.push(`${index}. ${username} ~ ${row.value}`)
-            const execution = (await this["resolveCode"](ctx, code)) as Return
-            if (execution.value) elements.push(execution.value as string)
+            const execution = await this["resolveCode"](ctx, code)
+            if (execution.return) elements.push(execution.value as string)
         }
 
-        return this.success(elements.join((separatorV?.value as string) || "\n"))
+        return this.success(elements.join(sep || "\n"))
     },
 })

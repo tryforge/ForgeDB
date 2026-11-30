@@ -1,5 +1,10 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$getUserCooldownTime",
@@ -11,7 +16,7 @@ export default new NativeFunction({
     args: [
         {
             name: "name",
-            description: "The name of the command you are trying to check the cooldown",
+            description: "The name of the user cooldown",
             rest: false,
             type: ArgType.String,
             required: true,
@@ -24,7 +29,10 @@ export default new NativeFunction({
             required: false,
         },
     ],
-    async execute(ctx, [name, id]) {
-        return this.success((await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({ name: name, id: id?.id ?? ctx.user?.id }))).left)
+    async execute(ctx, [name, user]) {
+        return this.success((await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({
+            name,
+            id: user?.id ?? ctx.user?.id
+        }))).left)
     },
 })

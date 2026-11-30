@@ -1,7 +1,11 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$deleteMemberVar",
     version: "2.0.0",
@@ -20,19 +24,23 @@ exports.default = new forgescript_1.NativeFunction({
             name: "member ID",
             description: "The identifier of the value",
             rest: false,
-            type: forgescript_1.ArgType.String,
+            type: forgescript_1.ArgType.User,
             required: false,
         },
         {
             name: "guild ID",
             description: "The guild to which the member belongs",
             rest: false,
-            type: forgescript_1.ArgType.String,
+            type: forgescript_1.ArgType.Guild,
             required: false,
         },
     ],
     async execute(ctx, [name, member, guild]) {
-        await util_1.DataBase.delete({ name, id: member ?? ctx.member.id, type: "member", guildId: guild ?? ctx.guild.id });
+        const id = member?.id ?? ctx.member?.id;
+        const guildId = guild?.id ?? ctx.guild?.id;
+        if (!id || !guildId)
+            return this.success();
+        await structures_1.DataBase.delete({ type: "member", name, id, guildId });
         return this.success();
     },
 });

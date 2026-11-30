@@ -1,16 +1,21 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$setGlobalVar",
     version: "2.0.0",
     description: "Assigns a value to a variable associated with a global",
+    brackets: true,
     unwrap: true,
     args: [
         {
             name: "name",
-            description: "The name of the variable to set the value in",
+            description: "The name of the variable",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: true,
@@ -23,9 +28,8 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.String,
         },
     ],
-    brackets: true,
     async execute(_ctx, [name, value]) {
-        await util_1.DataBase.set({ name, value, type: "custom" });
+        await structures_1.DataBase.set({ type: "custom", name, value });
         return this.success();
     },
 });

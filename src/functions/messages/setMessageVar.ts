@@ -1,10 +1,16 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$setMessageVar",
     version: "2.0.0",
     description: "Sets a message's value in a variable",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -16,7 +22,7 @@ export default new NativeFunction({
         },
         {
             name: "value",
-            description: "The value",
+            description: "The value to set",
             rest: false,
             required: true,
             type: ArgType.String,
@@ -29,9 +35,9 @@ export default new NativeFunction({
             required: false,
         },
     ],
-    brackets: true,
     async execute(ctx, [name, value, message]) {
-        await DataBase.set({ name, id: message ?? ctx.message!.id, value, type: "message" })
+        const id = message ?? ctx.message?.id
+        if (id) await DataBase.set({ type: "message", name, id, value })
         return this.success()
     },
 })

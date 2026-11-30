@@ -22,6 +22,6 @@ declare const _default: NativeFunction<[{
     description: string;
     type: ArgType.Channel;
     required: false;
-}], false>;
+}], false, true>;
 export default _default;
 //# sourceMappingURL=channelCooldown.d.ts.map

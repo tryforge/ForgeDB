@@ -1,12 +1,16 @@
-import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$wipeDB",
     version: "2.0.8",
-    aliases: ["$deleteDB", "$clearDB"],
     description: "Wipes all the data stored in the database including cooldowns",
-    output: ArgType.Json,
+    aliases: ["$deleteDB", "$clearDB"],
     unwrap: false,
     async execute(_ctx) {
         await DataBase.wipe()

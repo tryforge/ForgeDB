@@ -1,24 +1,28 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$deleteMemberCooldown",
     version: "2.0.0",
-    description: "Deletes a cooldown of a given member",
+    description: "Deletes an existing member cooldown",
     brackets: true,
     unwrap: true,
     args: [
         {
             name: "name",
-            description: "The name of the command you want the cooldown to get deleted",
+            description: "The name of the member cooldown",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: true,
         },
         {
             name: "member ID",
-            description: "The member's id you want to delete the cooldown",
+            description: "The member to delete the cooldown from",
             rest: false,
             type: forgescript_1.ArgType.User,
             required: false,
@@ -31,8 +35,11 @@ exports.default = new forgescript_1.NativeFunction({
             required: false,
         },
     ],
-    async execute(ctx, [name, id, guild]) {
-        util_1.DataBase.cdDelete(util_1.DataBase.make_cdIdentifier({ name: `${name}-${guild?.id ?? ctx.guild?.id}`, id: id?.id ?? ctx.member?.id }));
+    async execute(ctx, [name, member, guild]) {
+        structures_1.DataBase.cdDelete(structures_1.DataBase.make_cdIdentifier({
+            name: `${name}-${guild?.id ?? ctx.guild?.id}`,
+            id: member?.id ?? ctx.member?.id
+        }));
         return this.success();
     },
 });

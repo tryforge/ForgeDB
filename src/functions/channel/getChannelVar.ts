@@ -1,13 +1,18 @@
-import { ArgType, IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
-import { BaseGuildTextChannel } from "discord.js"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
+import resolveChannel from "../../utils/resolveChannel"
 
 export default new NativeFunction({
     name: "$getChannelVar",
     version: "2.0.0",
     description: "Retrieves the value of a variable associated with a channel",
-    output: ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -19,7 +24,7 @@ export default new NativeFunction({
         },
         {
             name: "channel ID",
-            description: "The channel ID for which to retrieve the variable value",
+            description: "The channel for which to retrieve the variable value",
             rest: false,
             type: ArgType.Channel,
             required: false,
@@ -32,9 +37,12 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx, [name, channel, def]) {
-        const data = await DataBase.get({ name, id: channel?.id ?? ctx.channel!.id, type: "channel", guildId: (channel as BaseGuildTextChannel)?.guild.id ?? ctx.guild?.id }).then((x) => x?.value)
+        const obj = resolveChannel(ctx, channel)
+        if (!obj) return this.success()
+
+        const data = await DataBase.get({ type: "channel", name, ...obj }).then((x) => x?.value)
         if (data === null || data === undefined) {
             if (def) return this.successJSON(def)
             else if (ForgeDB.defaults && name in ForgeDB.defaults) {

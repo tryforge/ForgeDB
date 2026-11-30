@@ -17,6 +17,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Channel;
     required: false;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=setChannelVar.d.ts.map

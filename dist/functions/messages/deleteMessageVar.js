@@ -1,7 +1,11 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 exports.default = new forgescript_1.NativeFunction({
     name: "$deleteMessageVar",
     version: "2.0.0",
@@ -25,7 +29,9 @@ exports.default = new forgescript_1.NativeFunction({
         },
     ],
     async execute(ctx, [name, message]) {
-        await util_1.DataBase.delete({ name, id: message ?? ctx.message.id, type: "message" });
+        const id = message ?? ctx.message?.id;
+        if (id)
+            await structures_1.DataBase.delete({ type: "message", name, id });
         return this.success();
     },
 });

@@ -1,5 +1,10 @@
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "@tryforge/forgescript"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$guildCooldown",
@@ -10,7 +15,7 @@ export default new NativeFunction({
     args: [
         {
             name: "name",
-            description: "The name of the command you are trying to add a cooldown",
+            description: "The name for this guild cooldown",
             rest: false,
             type: ArgType.String,
             required: true,
@@ -37,17 +42,16 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const [, , code] = this.data.fields! as IExtendedCompiledFunctionField[]
-        const dur = await this["resolveUnhandledArg"](ctx, 1)
-        if (!this["isValidReturnType"](dur)) return dur
+        const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
-        const nameV = await this["resolveUnhandledArg"](ctx, 0)
-        if (!this["isValidReturnType"](nameV)) return nameV
+        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
+        if (!this["isValidReturnType"](rt)) return rt
+        const [name, duration, guild] = args
 
-        const idV = await this["resolveUnhandledArg"](ctx, 3)
-        if (!this["isValidReturnType"](idV)) return idV
-
-        const cooldown = await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({ name: nameV.value, id: idV.value?.id ?? ctx.guild?.id }))
+        const cooldown = await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({
+            name,
+            id: guild?.id ?? ctx.guild?.id
+        }))
 
         if (cooldown.left !== 0) {
             ctx.setEnvironmentKey("time", cooldown.left)
@@ -58,7 +62,7 @@ export default new NativeFunction({
             return this.stop()
         }
 
-        await DataBase.cdAdd({ name: nameV.value as string, id: idV.value?.id ?? ctx.guild?.id, duration: dur.value as number })
+        await DataBase.cdAdd({ name, duration, id: guild?.id ?? ctx.guild?.id })
 
         return this.success()
     },

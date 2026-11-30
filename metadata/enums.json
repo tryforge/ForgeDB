@@ -1,1 +1,1 @@
-{"VariableType":["user","channel","role","message","member","custom","guild"],"SortType":["asc","desc"],"DataType":["identifier","name","id","type","value","guildId"]}
+{"VariableType":["user","channel","role","message","member","custom","guild"],"SortType":["asc","desc"],"RecordProperty":["identifier","name","id","type","value","guildId"]}

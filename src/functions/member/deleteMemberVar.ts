@@ -1,5 +1,10 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$deleteMemberVar",
@@ -19,19 +24,23 @@ export default new NativeFunction({
             name: "member ID",
             description: "The identifier of the value",
             rest: false,
-            type: ArgType.String,
+            type: ArgType.User,
             required: false,
         },
         {
             name: "guild ID",
             description: "The guild to which the member belongs",
             rest: false,
-            type: ArgType.String,
+            type: ArgType.Guild,
             required: false,
         },
     ],
     async execute(ctx, [name, member, guild]) {
-        await DataBase.delete({ name, id: member ?? ctx.member!.id, type: "member", guildId: guild ?? ctx.guild!.id })
+        const id = member?.id ?? ctx.member?.id
+        const guildId = guild?.id ?? ctx.guild?.id
+        if (!id || !guildId) return this.success()
+
+        await DataBase.delete({ type: "member", name, id, guildId })
         return this.success()
     },
 })

@@ -1,13 +1,17 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 const __1 = require("../..");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getRoleVar",
     version: "2.0.0",
     description: "Returns a variable's value of a role",
-    output: forgescript_1.ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -32,9 +36,14 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.String,
         },
     ],
-    brackets: true,
+    output: forgescript_1.ArgType.Unknown,
     async execute(ctx, [name, role, def]) {
-        const data = await util_1.DataBase.get({ name, id: role.id, type: "role", guildId: role.guild.id }).then((x) => x?.value);
+        const data = await structures_1.DataBase.get({
+            type: "role",
+            name,
+            id: role.id,
+            guildId: role.guild.id
+        }).then((x) => x?.value);
         if (data === null || data === undefined) {
             if (def)
                 return this.successJSON(def);

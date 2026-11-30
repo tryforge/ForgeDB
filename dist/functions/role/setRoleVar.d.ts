@@ -17,6 +17,6 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Role;
     required: true;
-}], true>;
+}], true, true>;
 export default _default;
 //# sourceMappingURL=setRoleVar.d.ts.map

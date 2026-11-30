@@ -1,12 +1,18 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase, SortType } from "../../util"
+import { DataBase } from "../../structures"
+import { SortType } from "../../types"
 
 export default new NativeFunction({
     name: "$getMemberLeaderboardValue",
     version: "2.0.0",
     description: "Retrieves the position of a member in the leaderboard of a variable",
     aliases: ["$getMemberLeaderboardPosition"],
-    output: ArgType.Number,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -38,10 +44,18 @@ export default new NativeFunction({
             required: false,
         },
     ],
-    brackets: true,
+    output: ArgType.Number,
     async execute(ctx, [name, sortType, member, guild]) {
-        const data = await DataBase.find({ name, type: "member", guildId: guild?.id ?? ctx.guild!.id })
-        const index = data.sort((x, y) => (sortType === SortType.asc ? Number(x.value) - Number(y.value) : Number(y.value) - Number(x.value))).findIndex((s) => s.id === (member ?? ctx.member?.id))
+        const guildId = guild?.id ?? ctx.guild?.id
+        if (!guildId) return this.success(0)
+
+        const data = await DataBase.find({ type: "member", name, guildId })
+        const index = data.sort((x, y) => (
+            sortType === SortType.asc
+                ? Number(x.value) - Number(y.value)
+                : Number(y.value) - Number(x.value)
+        )).findIndex((s) => s.id === (member ?? ctx.member?.id))
+
         return this.success(index + 1)
     },
 })

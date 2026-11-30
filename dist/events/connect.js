@@ -1,9 +1,13 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
+const DBEventHandler_1 = require("../handlers/DBEventHandler");
 const __1 = require("..");
-const eventManager_1 = require("../structures/eventManager");
-exports.default = new eventManager_1.DBEventHandler({
+exports.default = new DBEventHandler_1.DBEventHandler({
     name: "connect",
     version: "2.0.0",
     description: "This event is triggered when ForgeDB is connected with ForgeScript",

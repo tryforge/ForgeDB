@@ -1,13 +1,21 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const util_1 = require("../../util");
+const structures_1 = require("../../structures");
 const __1 = require("../..");
+const resolveChannel_1 = __importDefault(require("../../utils/resolveChannel"));
 exports.default = new forgescript_1.NativeFunction({
     name: "$getChannelVar",
     version: "2.0.0",
     description: "Retrieves the value of a variable associated with a channel",
-    output: forgescript_1.ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -19,7 +27,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "channel ID",
-            description: "The channel ID for which to retrieve the variable value",
+            description: "The channel for which to retrieve the variable value",
             rest: false,
             type: forgescript_1.ArgType.Channel,
             required: false,
@@ -32,9 +40,12 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.String,
         },
     ],
-    brackets: true,
+    output: forgescript_1.ArgType.Unknown,
     async execute(ctx, [name, channel, def]) {
-        const data = await util_1.DataBase.get({ name, id: channel?.id ?? ctx.channel.id, type: "channel", guildId: channel?.guild.id ?? ctx.guild?.id }).then((x) => x?.value);
+        const obj = (0, resolveChannel_1.default)(ctx, channel);
+        if (!obj)
+            return this.success();
+        const data = await structures_1.DataBase.get({ type: "channel", name, ...obj }).then((x) => x?.value);
         if (data === null || data === undefined) {
             if (def)
                 return this.successJSON(def);

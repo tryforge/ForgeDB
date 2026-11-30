@@ -1,15 +1,21 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
-import { DataBase } from "../../util"
+import { DataBase } from "../../structures"
 
 export default new NativeFunction({
     name: "$setGlobalVar",
     version: "2.0.0",
     description: "Assigns a value to a variable associated with a global",
+    brackets: true,
     unwrap: true,
     args: [
         {
             name: "name",
-            description: "The name of the variable to set the value in",
+            description: "The name of the variable",
             rest: false,
             type: ArgType.String,
             required: true,
@@ -22,9 +28,8 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
     async execute(_ctx, [name, value]) {
-        await DataBase.set({ name, value, type: "custom" })
+        await DataBase.set({ type: "custom", name, value })
         return this.success()
     },
 })
