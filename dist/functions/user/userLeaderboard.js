@@ -70,7 +70,9 @@ exports.default = new forgescript_1.NativeFunction({
         },
     ],
     async execute(ctx) {
-        const code = this.data.fields.at(-1);
+        const code = this.hasField(7)
+            ? this.data.fields[7]
+            : undefined;
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6);
         if (!this["isValidReturnType"](rt))
             return rt;
@@ -90,8 +92,10 @@ exports.default = new forgescript_1.NativeFunction({
             const info = { username, ...row };
             ctx.setEnvironmentKey(positionVar || "", index);
             ctx.setEnvironmentKey(valueVar || "", info);
-            if (!code)
+            if (!code) {
                 elements.push(`${index}. ${username} ~ ${row.value}`);
+                continue;
+            }
             const execution = await this["resolveCode"](ctx, code);
             if (execution.value)
                 elements.push(execution.value);

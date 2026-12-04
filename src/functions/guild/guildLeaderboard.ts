@@ -71,7 +71,9 @@ export default new NativeFunction({
     ],
     output: ArgType.String,
     async execute(ctx) {
-        const code = this.data.fields.at(-1) as IExtendedCompiledFunctionField
+        const code = this.hasField(7)
+            ? this.data.fields[7] as IExtendedCompiledFunctionField
+            : undefined
 
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6)
         if (!this["isValidReturnType"](rt)) return rt
@@ -97,7 +99,10 @@ export default new NativeFunction({
             const info = { guildName, ...row }
             ctx.setEnvironmentKey(positionVar || "", index)
             ctx.setEnvironmentKey(valueVar || "", info)
-            if (!code) elements.push(`${index}. ${guildName} ~ ${row.value}`)
+            if (!code) {
+                elements.push(`${index}. ${guildName} ~ ${row.value}`)
+                continue
+            }
             const execution = await this["resolveCode"](ctx, code)
             if (execution.value) elements.push(execution.value as string)
         }
