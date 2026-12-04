@@ -1,8 +1,8 @@
 import { Cooldown, IDataBaseOptions, MongoCooldown, MongoRecord, MySQLRecord, PostgreSQLRecord, type RecordData, RecordFilter, type RecordIdentifier, type RecordKey, SQLiteRecord } from "../types";
-import { TypedEmitter } from "tiny-typed-emitter";
-import type { IDBEvents } from "../handlers";
 import { DataBaseManager } from "../managers";
+import type { IDBEvents } from "../handlers";
 import type { TransformEvents } from "..";
+import type { TypedEmitter } from "tiny-typed-emitter";
 import "reflect-metadata";
 export declare class DataBase extends DataBaseManager {
     private emitter;

@@ -108,7 +108,7 @@ export default new NativeFunction({
             ctx.setEnvironmentKey(valueVar || "", info)
             if (!code) elements.push(`${index}. ${username} ~ ${row.value}`)
             const execution = await this["resolveCode"](ctx, code)
-            if (execution.return) elements.push(execution.value as string)
+            if (execution.value) elements.push(execution.value as string)
         }
 
         return this.success(elements.join(sep || "\n"))

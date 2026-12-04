@@ -88,7 +88,7 @@ exports.default = new forgescript_1.NativeFunction({
         const limit = Number(max) || 10;
         const pag = Number(page) || 1;
         const elements = new Array();
-        const rows = await structures_1.DataBase.find({ name: name, type: "channel", guildId })
+        const rows = await structures_1.DataBase.find({ type: "channel", name, guildId })
             .then((x) => x.sort((x, y) => (sortType === types_1.SortType.asc
             ? Number(x.value) - Number(y.value)
             : Number(y.value) - Number(x.value))))
@@ -103,7 +103,7 @@ exports.default = new forgescript_1.NativeFunction({
             if (!code)
                 elements.push(`${index}. ${channelName} ~ ${row.value}`);
             const execution = await this["resolveCode"](ctx, code);
-            if (execution.return)
+            if (execution.value)
                 elements.push(execution.value);
         }
         return this.success(elements.join(sep || "\n"));

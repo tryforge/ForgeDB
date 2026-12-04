@@ -16,11 +16,11 @@ import {
     type RecordKey,
     SQLiteRecord
 } from "../types"
-import { TypedEmitter } from "tiny-typed-emitter"
-import type { DataSource } from "typeorm"
-import type { IDBEvents } from "../handlers"
 import { DataBaseManager } from "../managers"
+import type { IDBEvents } from "../handlers"
 import type { TransformEvents } from ".."
+import type { TypedEmitter } from "tiny-typed-emitter"
+import type { DataSource } from "typeorm"
 import "reflect-metadata"
 
 type AnyRecord = typeof SQLiteRecord | typeof MongoRecord | typeof MySQLRecord | typeof PostgreSQLRecord

@@ -2,10 +2,11 @@
     "$schema": "https://typedoc.org/schema.json",
     "entryPoints": ["./src"],
     "out": "./docs",
+    "gitRevision": "{branch}",
     "sourceLinkTemplate": "https://github.com/tryforge/ForgeDB/blob/{gitRevision}/{path}#L{line}",
     "excludeInternal": true,
     "sourceLinkExternal": true,
     "markdownLinkExternal": true,
     "hideGenerator": true,
-    "favicon": "https://github.com/tryforge.png"
+    "favicon": "https://raw.githubusercontent.com/tryforge/ForgeDB/main/assets/ForgeDB.png"
 }

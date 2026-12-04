@@ -4,16 +4,10 @@
 */
 
 import { Context as BaseContext } from "@tryforge/forgescript"
-import type { ExtendedStates, IExtendedRunnable } from "../types"
+import type { IExtendedRunnable } from "../types"
 
 export class Context extends BaseContext {
     public constructor(public readonly runtime: IExtendedRunnable) {
         super(runtime)
-    }
-}
-
-declare module "@tryforge/forgescript" {
-    interface Context {
-        extendedStates?: ExtendedStates
     }
 }

@@ -103,7 +103,7 @@ exports.default = new forgescript_1.NativeFunction({
             if (!code)
                 elements.push(`${index}. ${username} ~ ${row.value}`);
             const execution = await this["resolveCode"](ctx, code);
-            if (execution.return)
+            if (execution.value)
                 elements.push(execution.value);
         }
         return this.success(elements.join(sep || "\n"));

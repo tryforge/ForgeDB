@@ -3,12 +3,18 @@
 * Copyright © 2026 BotForge
 */
 
-import { Compiler, EventManager, ForgeClient, ForgeExtension, IExtendedCompilationResult } from "@tryforge/forgescript"
+import {
+    Compiler,
+    EventManager,
+    ForgeClient,
+    ForgeExtension,
+    type IExtendedCompilationResult
+} from "@tryforge/forgescript"
 import { TypedEmitter } from "tiny-typed-emitter"
 import { DataBase } from "./structures"
 import { DBCommandManager } from "./managers"
 import type { IDBEvents } from "./handlers"
-import type { IDataBaseOptions } from "./types"
+import type { ExtendedStates, IDataBaseOptions } from "./types"
 import { version } from "../package.json"
 
 export const ForgeDBEventHandlerName = "ForgeDBEvents"
@@ -24,14 +30,14 @@ export class ForgeDB extends ForgeExtension {
     description = "A fast and reliable database extension for ForgeScript."
     version = version
 
-    public commands!: any
+    public commands!: DBCommandManager
     public emitter = new TypedEmitter<TransformEvents<IDBEvents>>()
 
     public constructor(public readonly options?: IDataBaseOptions) {
         super()
     }
 
-    init(client: ForgeClient): void {
+    init(client: ForgeClient) {
         this.commands = new DBCommandManager(client)
 
         EventManager.load(ForgeDBEventHandlerName, __dirname + "/events")
@@ -62,6 +68,15 @@ export class ForgeDB extends ForgeExtension {
             }
         }
         return obj
+    }
+}
+
+declare module "@tryforge/forgescript" {
+    interface ForgeClient {
+        db: typeof DataBase
+    }
+    interface Context {
+        extendedStates?: ExtendedStates
     }
 }
 

@@ -90,7 +90,7 @@ export default new NativeFunction({
         const pag = Number(page) || 1
 
         const elements = new Array<string>()
-        const rows = await DataBase.find({ name: name, type: "channel", guildId })
+        const rows = await DataBase.find({ type: "channel", name, guildId })
             .then((x) => x.sort((x, y) => (
                 sortType === SortType.asc
                     ? Number(x.value) - Number(y.value)
@@ -108,7 +108,7 @@ export default new NativeFunction({
             ctx.setEnvironmentKey(valueVar || "", info)
             if (!code) elements.push(`${index}. ${channelName} ~ ${row.value}`)
             const execution = await this["resolveCode"](ctx, code)
-            if (execution.return) elements.push(execution.value as string)
+            if (execution.value) elements.push(execution.value as string)
         }
 
         return this.success(elements.join(sep || "\n"))
