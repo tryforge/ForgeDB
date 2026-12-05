@@ -7,20 +7,17 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.sortRecords = sortRecords;
 const types_1 = require("../types");
 const isNumeric = (v) => v.trim() !== "" && Number.isFinite(Number(v));
-function compareValues(a, b) {
+function compareValues(a, b, asc) {
     const aNum = isNumeric(a);
     const bNum = isNumeric(b);
-    if (aNum && bNum)
-        return Number(a) - Number(b);
-    if (aNum)
-        return -1;
-    if (bNum)
-        return 1;
-    return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+    if (aNum !== bNum)
+        return aNum ? -1 : 1;
+    const result = aNum
+        ? Number(a) - Number(b)
+        : a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+    return asc ? result : -result;
 }
 function sortRecords(rows, sortType) {
-    return rows.sort((x, y) => (sortType === types_1.SortType.asc
-        ? compareValues(x.value, y.value)
-        : compareValues(y.value, x.value)));
+    return rows.sort((x, y) => compareValues(x.value, y.value, sortType === types_1.SortType.asc));
 }
 //# sourceMappingURL=sortRecords.js.map

@@ -5,6 +5,7 @@
 
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
 import { DataBase } from "../../structures"
+import { pageCount } from "../../utils"
 
 export default new NativeFunction({
     name: "$getGuildLeaderboardLength",
@@ -27,6 +28,7 @@ export default new NativeFunction({
             rest: false,
             type: ArgType.Number,
             required: false,
+            default: 1
         },
         {
             name: "decimals",
@@ -40,7 +42,6 @@ export default new NativeFunction({
     output: ArgType.Number,
     async execute(_ctx, [name, length, decimals]) {
         const data = await DataBase.find({ type: "guild", name })
-        const number = data.length / (length ?? 1)
-        return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number)
+        return this.success(pageCount(data.length, length, decimals))
     },
 })

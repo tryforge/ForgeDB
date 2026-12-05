@@ -6,6 +6,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const structures_1 = require("../../structures");
+const utils_1 = require("../../utils");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getGuildLeaderboardLength",
     version: "2.0.0",
@@ -27,6 +28,7 @@ exports.default = new forgescript_1.NativeFunction({
             rest: false,
             type: forgescript_1.ArgType.Number,
             required: false,
+            default: 1
         },
         {
             name: "decimals",
@@ -40,8 +42,7 @@ exports.default = new forgescript_1.NativeFunction({
     output: forgescript_1.ArgType.Number,
     async execute(_ctx, [name, length, decimals]) {
         const data = await structures_1.DataBase.find({ type: "guild", name });
-        const number = data.length / (length ?? 1);
-        return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number);
+        return this.success((0, utils_1.pageCount)(data.length, length, decimals));
     },
 });
 //# sourceMappingURL=getGuildLeaderboardLength.js.map

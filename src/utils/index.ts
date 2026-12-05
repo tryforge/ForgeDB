@@ -3,5 +3,6 @@
 * Copyright © 2026 BotForge
 */
 
+export * from "./pageCount"
 export * from "./resolveChannel"
 export * from "./sortRecords"
