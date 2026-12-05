@@ -6,6 +6,7 @@
 import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "@tryforge/forgescript"
 import { DataBase } from "../../structures"
 import { SortType } from "../../types"
+import { sortRecords } from "../../utils"
 
 export default new NativeFunction({
     name: "$guildLeaderboard",
@@ -28,18 +29,21 @@ export default new NativeFunction({
             rest: false,
             type: ArgType.Enum,
             enum: SortType,
+            default: "desc"
         },
         {
             name: "max",
             description: "The maximum number of rows per page",
             rest: false,
             type: ArgType.Number,
+            default: 10
         },
         {
             name: "page",
             description: "The page number",
             rest: false,
             type: ArgType.Number,
+            default: 1
         },
         {
             name: "separator",
@@ -84,11 +88,7 @@ export default new NativeFunction({
 
         const elements = new Array<string>()
         const rows = await DataBase.find({ type: "guild", name })
-            .then((x) => x.sort((x, y) => (
-                sortType === SortType.asc
-                    ? Number(x.value) - Number(y.value)
-                    : Number(y.value) - Number(x.value)
-            )))
+            .then((x) => sortRecords(x, sortType))
             .then((x) => x.slice(pag * limit - limit, pag * limit))
 
         for (let i = 0, len = rows.length; i < len; i++) {

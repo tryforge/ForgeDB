@@ -29,10 +29,17 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "role ID",
-            description: "The ID of the role",
+            description: "The role to set value for",
             rest: false,
             type: forgescript_1.ArgType.Role,
             required: true,
+            pointer: 3
+        },
+        {
+            name: "guild ID",
+            description: "The guild to pull role from",
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
         },
     ],
     async execute(_ctx, [name, value, role]) {

@@ -3,14 +3,11 @@
 * SPDX-License-Identifier: LGPL-3.0-or-later
 * Copyright © 2026 BotForge
 */
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
+const utils_1 = require("../../utils");
 const structures_1 = require("../../structures");
 const __1 = require("../..");
-const resolveChannel_1 = __importDefault(require("../../utils/resolveChannel"));
 exports.default = new forgescript_1.NativeFunction({
     name: "$getChannelVar",
     version: "2.0.0",
@@ -42,7 +39,7 @@ exports.default = new forgescript_1.NativeFunction({
     ],
     output: forgescript_1.ArgType.Unknown,
     async execute(ctx, [name, channel, def]) {
-        const obj = (0, resolveChannel_1.default)(ctx, channel);
+        const obj = (0, utils_1.resolveChannel)(ctx, channel);
         if (!obj)
             return this.success();
         const data = await structures_1.DataBase.get({ type: "channel", name, ...obj }).then((x) => x?.value);

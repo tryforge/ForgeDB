@@ -1,1 +1,1 @@
-{"version":3,"file":"getUserLeaderboardID.d.ts","sourceRoot":"","sources":["../../../src/functions/user/getUserLeaderboardID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,uBAAuB,CAAA;AAE/D,OAAO,EAAE,QAAQ,EAAE,MAAM,aAAa,CAAA;;;;;;;;;;;;;;;;;;;;AAEtC,wBAuCE"}
+{"version":3,"file":"getUserLeaderboardID.d.ts","sourceRoot":"","sources":["../../../src/functions/user/getUserLeaderboardID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,uBAAuB,CAAA;AAE/D,OAAO,EAAE,QAAQ,EAAE,MAAM,aAAa,CAAA;;;;;;;;;;;;;;;;;;;;;AAGtC,wBAoCE"}

@@ -28,12 +28,12 @@
   "author": "aggelos007",
   "license": "LGPL-3.0-or-later",
   "devDependencies": {
-    "@tryforge/forgescript": "github:tryforge/ForgeScript#e7f2271",
+    "@tryforge/forgescript": "github:tryforge/ForgeScript#ab150b5",
     "@types/node": "^26.6.11",
+    "better-sqlite3": "^13.2.0",
     "discord.js": "^14.28.1",
     "mongodb": "^7.10.0",
     "prettier": "^3.10.2",
-    "sqlite3": "^6.0.1",
     "typedoc": "^0.28.18",
     "typescript": "^6.0.3"
   },

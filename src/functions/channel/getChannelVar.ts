@@ -4,9 +4,9 @@
 */
 
 import { ArgType, type IExtendedCompilationResult, Interpreter, NativeFunction } from "@tryforge/forgescript"
+import { resolveChannel } from "../../utils"
 import { DataBase } from "../../structures"
 import { ForgeDB } from "../.."
-import resolveChannel from "../../utils/resolveChannel"
 
 export default new NativeFunction({
     name: "$getChannelVar",

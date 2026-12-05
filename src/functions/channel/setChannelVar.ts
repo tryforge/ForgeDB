@@ -5,7 +5,7 @@
 
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
 import { DataBase } from "../../structures"
-import resolveChannel from "../../utils/resolveChannel"
+import { resolveChannel } from "../../utils"
 
 export default new NativeFunction({
     name: "$setChannelVar",

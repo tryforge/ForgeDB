@@ -36,10 +36,11 @@ export default new NativeFunction({
         },
         {
             name: "decimals",
-            description: "Whether to return decimals for more precise results (default: false)",
+            description: "Whether to return decimals for more precise results",
             rest: false,
             type: ArgType.Boolean,
             required: false,
+            default: false
         },
     ],
     output: ArgType.Number,
@@ -48,7 +49,6 @@ export default new NativeFunction({
         if (!guildId) return this.success(0)
 
         const data = await DataBase.find({ type: "channel", name, guildId })
-        data.sort((a, b) => parseInt(a.value) - parseInt(b.value))
         const number = data.length / (length ?? 1)
 
         return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number)

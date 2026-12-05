@@ -18,7 +18,7 @@
    - [Other installation](#other-installation)
 3. [Events](#events)
 4. [Updating](https://github.com/tryforge/ForgeDB/blob/main/guides/how-to-update.md)
-5. [Documentation](https://docs.botforge.org/p/ForgeDB/)
+5. [Documentation](https://docs.botforge.org/packages/forgedb)
 6. [Credits](#credits)
 <br>
 
@@ -26,14 +26,14 @@
 
 1. Run the following command to install the required `npm packages`:
 ```bash
-npm i @tryforge/forge.db sqlite3
+npm i @tryforge/forge.db better-sqlite3
 ```
 2. Now, in your client initialization:
 ```js
 const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
-/* I'm assuming that the client can be an app or anything else */
+// Assuming client, can be app or anything else
 const client = new ForgeClient({
     ...options // The options you currently have
     extensions: [
@@ -54,7 +54,7 @@ npm i @tryforge/forge.db mongodb
 const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
-// I'm assuming that the client, can be an app or anything else
+// Assuming client, can be app or anything else
 const client = new ForgeClient({
     ...options // The options you currently have
     extensions: [
@@ -98,12 +98,12 @@ npm i @tryforge/forge.db
 const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
-// I'm assuming that the client, can be an app or anything else
+// Assuming client, can be app or anything else
 const client = new ForgeClient({
     ...options // The options you currently have
     extensions: [
         new ForgeDB({
-            type: ""; //You've to put the DB you want to use, available: mysql, postgres, better-sqlite3, sqlite, mongodb
+            type: ""; // The DataBase you want to use, available: mysql, postgres, better-sqlite3, mongodb
             url?: string
             host?: string
             port?: number
@@ -129,8 +129,8 @@ const { ForgeClient } = require("@tryforge/forgescript")
 const { ForgeDB } = require("@tryforge/forge.db")
 
 const db = new ForgeDB({
-    ...options? //The options you have for ForgeDB if you have any
-    events: [] /* the events you want to use. 
+    ...options? // The options you have for ForgeDB, if any
+    events: [] /* The events you want to use. 
     Available: `connect`, `variableCreate`, variableUpdate, `variableDelete` */
 }) 
 

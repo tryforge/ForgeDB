@@ -4,9 +4,9 @@
 */
 
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
+import { resolveChannel, sortRecords } from "../../utils"
 import { DataBase } from "../../structures"
 import { SortType } from "../../types"
-import resolveChannel from "../../utils/resolveChannel"
 
 export default new NativeFunction({
     name: "$getChannelLeaderboardValue",
@@ -29,6 +29,7 @@ export default new NativeFunction({
             rest: false,
             type: ArgType.Enum,
             enum: SortType,
+            default: "desc"
         },
         {
             name: "channel ID",
@@ -44,13 +45,7 @@ export default new NativeFunction({
         if (!obj?.guildId) return this.success(0)
 
         const data = await DataBase.find({ type: "channel", name, guildId: obj.guildId })
-        const index = data
-            .sort((x, y) => (
-                sortType === SortType.asc
-                    ? Number(x.value) - Number(y.value)
-                    : Number(y.value) - Number(x.value)
-            ))
-            .findIndex((s) => s.id === obj.id)
+        const index = sortRecords(data, sortType).findIndex((s) => s.id === obj.id)
 
         return this.success(index + 1)
     },

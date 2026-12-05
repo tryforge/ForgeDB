@@ -10,7 +10,7 @@ mkdir .gyp
 
 3. In this file add this code:
 ```gypi
-{'variables':{'android_ndk_path': ''}}
+{"variables":{"android_ndk_path": ""}}
 ```
 
 4. Save and then go back to termux.

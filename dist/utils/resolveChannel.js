@@ -4,8 +4,8 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = default_1;
-function default_1(ctx, channel) {
+exports.resolveChannel = resolveChannel;
+function resolveChannel(ctx, channel) {
     const ch = channel ?? ctx.channel;
     if (!ch)
         return null;

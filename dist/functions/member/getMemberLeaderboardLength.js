@@ -36,10 +36,11 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "decimals",
-            description: "Specify whether to return decimals for more precise results (default: false)",
+            description: "Specify whether to return decimals for more precise results",
             rest: false,
             type: forgescript_1.ArgType.Boolean,
             required: false,
+            default: false
         },
     ],
     output: forgescript_1.ArgType.Number,
@@ -48,7 +49,6 @@ exports.default = new forgescript_1.NativeFunction({
         if (!guildId)
             return this.success(0);
         const data = await structures_1.DataBase.find({ type: "member", name, guildId });
-        data.sort((a, b) => parseInt(a.value) - parseInt(b.value));
         const number = data.length / (length ?? 1);
         return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number);
     },

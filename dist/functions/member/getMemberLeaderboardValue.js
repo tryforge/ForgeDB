@@ -7,6 +7,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const structures_1 = require("../../structures");
 const types_1 = require("../../types");
+const utils_1 = require("../../utils");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getMemberLeaderboardValue",
     version: "2.0.0",
@@ -50,9 +51,7 @@ exports.default = new forgescript_1.NativeFunction({
         if (!guildId)
             return this.success(0);
         const data = await structures_1.DataBase.find({ type: "member", name, guildId });
-        const index = data.sort((x, y) => (sortType === types_1.SortType.asc
-            ? Number(x.value) - Number(y.value)
-            : Number(y.value) - Number(x.value))).findIndex((s) => s.id === (member ?? ctx.member?.id));
+        const index = (0, utils_1.sortRecords)(data, sortType).findIndex((s) => s.id === (member ?? ctx.member?.id));
         return this.success(index + 1);
     },
 });

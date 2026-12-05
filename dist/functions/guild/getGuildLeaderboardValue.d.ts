@@ -12,6 +12,7 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Enum;
     enum: typeof SortType;
+    default: string;
 }, {
     name: string;
     description: string;

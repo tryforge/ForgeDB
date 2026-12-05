@@ -6,6 +6,7 @@
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
 import { DataBase } from "../../structures"
 import { SortType } from "../../types"
+import { sortRecords } from "../../utils"
 
 export default new NativeFunction({
     name: "$getUserLeaderboardID",
@@ -27,6 +28,7 @@ export default new NativeFunction({
             rest: false,
             type: ArgType.Enum,
             enum: SortType,
+            default: "desc"
         },
         {
             name: "position",
@@ -39,11 +41,7 @@ export default new NativeFunction({
     output: ArgType.User,
     async execute(_ctx, [name, sortType, pos]) {
         const data = await DataBase.find({ type: "user", name })
-        const user = data.sort((x, y) => (
-            sortType === SortType.asc
-                ? Number(x.value) - Number(y.value)
-                : Number(y.value) - Number(x.value)
-        ))[pos - 1]
+        const user = sortRecords(data, sortType)[pos - 1]
         return this.success(user?.id)
     },
 })

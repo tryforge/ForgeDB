@@ -6,6 +6,7 @@
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
 import { DataBase } from "../../structures"
 import { SortType } from "../../types"
+import { sortRecords } from "../../utils"
 
 export default new NativeFunction({
     name: "$getChannelLeaderboardID",
@@ -27,6 +28,7 @@ export default new NativeFunction({
             rest: false,
             type: ArgType.Enum,
             enum: SortType,
+            default: "desc"
         },
         {
             name: "position",
@@ -41,11 +43,7 @@ export default new NativeFunction({
         if (!ctx.guild) return this.success()
 
         const data = await DataBase.find({ type: "channel", name, guildId: ctx.guild.id })
-        const channel = data.sort((x, y) => (
-            sortType === SortType.asc
-                ? Number(x.value) - Number(y.value)
-                : Number(y.value) - Number(x.value)
-        ))[pos - 1]
+        const channel = sortRecords(data, sortType)[pos - 1]
 
         return this.success(channel?.id)
     },

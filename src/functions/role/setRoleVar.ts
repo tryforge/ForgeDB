@@ -29,10 +29,17 @@ export default new NativeFunction({
         },
         {
             name: "role ID",
-            description: "The ID of the role",
+            description: "The role to set value for",
             rest: false,
             type: ArgType.Role,
             required: true,
+            pointer: 3
+        },
+        {
+            name: "guild ID",
+            description: "The guild to pull role from",
+            rest: false,
+            type: ArgType.Guild,
         },
     ],
     async execute(_ctx, [name, value, role]) {

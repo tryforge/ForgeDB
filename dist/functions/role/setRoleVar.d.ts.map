@@ -1,1 +1,1 @@
-{"version":3,"file":"setRoleVar.d.ts","sourceRoot":"","sources":["../../../src/functions/role/setRoleVar.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;AAG/D,wBAiCE"}
+{"version":3,"file":"setRoleVar.d.ts","sourceRoot":"","sources":["../../../src/functions/role/setRoleVar.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;AAG/D,wBAwCE"}

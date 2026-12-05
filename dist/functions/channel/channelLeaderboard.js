@@ -7,6 +7,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const structures_1 = require("../../structures");
 const types_1 = require("../../types");
+const utils_1 = require("../../utils");
 exports.default = new forgescript_1.NativeFunction({
     name: "$channelLeaderboard",
     version: "2.0.0",
@@ -35,18 +36,21 @@ exports.default = new forgescript_1.NativeFunction({
             rest: false,
             type: forgescript_1.ArgType.Enum,
             enum: types_1.SortType,
+            default: "desc"
         },
         {
             name: "max",
             description: "The maximum number of entries to display per page on the leaderboard",
             rest: false,
             type: forgescript_1.ArgType.Number,
+            default: 10
         },
         {
             name: "page",
             description: "The specific page number of the leaderboard you wish to view",
             rest: false,
             type: forgescript_1.ArgType.Number,
+            default: 1
         },
         {
             name: "separator",
@@ -91,9 +95,7 @@ exports.default = new forgescript_1.NativeFunction({
         const pag = Number(page) || 1;
         const elements = new Array();
         const rows = await structures_1.DataBase.find({ type: "channel", name, guildId })
-            .then((x) => x.sort((x, y) => (sortType === types_1.SortType.asc
-            ? Number(x.value) - Number(y.value)
-            : Number(y.value) - Number(x.value))))
+            .then((x) => (0, utils_1.sortRecords)(x, sortType))
             .then((x) => x.slice(pag * limit - limit, pag * limit));
         for (let i = 0, len = rows.length; i < len; i++) {
             const index = pag * limit - limit + i + 1;

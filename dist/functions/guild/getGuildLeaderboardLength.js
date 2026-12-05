@@ -30,16 +30,16 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "decimals",
-            description: "Whether to return decimals for more precise results (default: false)",
+            description: "Whether to return decimals for more precise results",
             rest: false,
             type: forgescript_1.ArgType.Boolean,
             required: false,
+            default: false
         },
     ],
     output: forgescript_1.ArgType.Number,
     async execute(_ctx, [name, length, decimals]) {
         const data = await structures_1.DataBase.find({ type: "guild", name });
-        data.sort((a, b) => parseInt(a.value) - parseInt(b.value));
         const number = data.length / (length ?? 1);
         return this.success(decimals ? number : number % 1 ? Math.floor(number) + 1 : number);
     },

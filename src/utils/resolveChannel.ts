@@ -6,7 +6,7 @@
 import type { Context } from "@tryforge/forgescript"
 import type { BaseChannel } from "discord.js"
 
-export default function (ctx: Context, channel?: BaseChannel | null) {
+export function resolveChannel(ctx: Context, channel?: BaseChannel | null) {
     const ch = channel ?? ctx.channel
     if (!ch) return null
     return {
