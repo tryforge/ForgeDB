@@ -10,4 +10,12 @@ export class Context extends BaseContext {
     public constructor(public readonly runtime: IExtendedRunnable) {
         super(runtime)
     }
+
+    public override get obj() {
+        return this.runtime.obj
+    }
+
+    public get extendedStates() {
+        return this.runtime.states
+    }
 }

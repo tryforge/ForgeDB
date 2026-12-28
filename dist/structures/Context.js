@@ -12,6 +12,12 @@ class Context extends forgescript_1.Context {
         super(runtime);
         this.runtime = runtime;
     }
+    get obj() {
+        return this.runtime.obj;
+    }
+    get extendedStates() {
+        return this.runtime.states;
+    }
 }
 exports.Context = Context;
 //# sourceMappingURL=Context.js.map
