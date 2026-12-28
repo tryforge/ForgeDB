@@ -25,11 +25,18 @@ export default new NativeFunction({
             description: "The ID of the role",
             rest: false,
             type: ArgType.Role,
-            required: true,
+            pointer: 2
+        },
+        {
+            name: "guild ID",
+            description: "The guild to pull role from",
+            rest: false,
+            type: ArgType.Guild,
         },
     ],
-    async execute(_ctx, [name, role]) {
-        await DataBase.delete({ type: "role", name, id: role.id, guildId: role.guild.id })
+    async execute(ctx, [name, role, guild]) {
+        role ??= ctx.role
+        if (role) await DataBase.delete({ type: "role", name, id: role.id, guildId: role.guild.id })
         return this.success()
     },
 })

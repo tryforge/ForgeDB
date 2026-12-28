@@ -6,12 +6,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveChannel = resolveChannel;
 function resolveChannel(ctx, channel) {
-    const ch = channel ?? ctx.channel;
-    if (!ch)
+    const chan = channel ?? ctx.channel;
+    if (!chan)
         return null;
     return {
-        id: ch.id,
-        guildId: "guildId" in ch ? ch.guildId : undefined,
+        id: chan.id,
+        guildId: "guildId" in chan ? chan.guildId : undefined,
     };
 }
 //# sourceMappingURL=resolveChannel.js.map

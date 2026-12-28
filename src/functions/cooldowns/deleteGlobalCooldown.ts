@@ -22,7 +22,7 @@ export default new NativeFunction({
         },
     ],
     async execute(_ctx, [name]) {
-        DataBase.cdDelete(DataBase.make_cdIdentifier({ name }))
+        await DataBase.cdDelete(DataBase.make_cdIdentifier({ name }))
         return this.success()
     },
 })

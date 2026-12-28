@@ -9,14 +9,16 @@ const forgescript_1 = require("@tryforge/forgescript");
 const tiny_typed_emitter_1 = require("tiny-typed-emitter");
 const structures_1 = require("./structures");
 const managers_1 = require("./managers");
+const handlers_1 = require("./handlers");
 const package_json_1 = require("../package.json");
 exports.ForgeDBEventHandlerName = "ForgeDBEvents";
 class ForgeDB extends forgescript_1.ForgeExtension {
     options;
-    static defaults;
     name = "forge.db";
     description = "A fast and reliable database extension for ForgeScript.";
     version = package_json_1.version;
+    static STOP = Symbol("stop");
+    static defaults;
     commands;
     emitter = new tiny_typed_emitter_1.TypedEmitter();
     constructor(options) {
@@ -29,6 +31,7 @@ class ForgeDB extends forgescript_1.ForgeExtension {
         this.load(__dirname + "/functions");
         new structures_1.DataBase(this.emitter, this.options).init();
         client.db = structures_1.DataBase;
+        new handlers_1.DBAutoCleanHandler(client, this.options?.autoClean);
         if (this.options?.events?.length)
             client.events.load(exports.ForgeDBEventHandlerName, this.options.events);
     }
@@ -49,6 +52,20 @@ class ForgeDB extends forgescript_1.ForgeExtension {
             }
         }
         return obj;
+    }
+    static async resolveDefault(ctx, name) {
+        if (!ForgeDB.defaults || !(name in ForgeDB.defaults))
+            return undefined;
+        const def = ForgeDB.defaults[name];
+        if (typeof def !== "object" || def === null || !("functions" in def))
+            return def;
+        const result = await forgescript_1.Interpreter.run(ctx.clone({
+            data: def,
+            allowTopLevelReturn: true,
+            doNotSend: true,
+            redirectErrorsToConsole: true,
+        }));
+        return result === null ? ForgeDB.STOP : result;
     }
 }
 exports.ForgeDB = ForgeDB;

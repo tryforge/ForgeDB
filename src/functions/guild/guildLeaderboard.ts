@@ -79,8 +79,8 @@ export default new NativeFunction({
             ? this.data.fields[7] as IExtendedCompiledFunctionField
             : undefined
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 3, 4, 5, 6)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, sortType, max, page, sep, valueVar, positionVar] = args
 
         const limit = Number(max) || 10
@@ -97,14 +97,14 @@ export default new NativeFunction({
             const guildName = ctx.client.guilds.cache.get(row.id)?.name
 
             const info = { guildName, ...row }
-            ctx.setEnvironmentKey(positionVar || "", index)
-            ctx.setEnvironmentKey(valueVar || "", info)
+            ctx.setEnvironmentKey(positionVar ?? "", index)
+            ctx.setEnvironmentKey(valueVar ?? "", info)
             if (!code) {
                 elements.push(`${index}. ${guildName} ~ ${row.value}`)
                 continue
             }
-            const execution = await this["resolveCode"](ctx, code)
-            if (execution.value) elements.push(execution.value as string)
+            const execution = await this.resolveCode(ctx, code)
+            if (execution.value) elements.push(String(execution.value))
         }
 
         return this.success(elements.join(sep || "\n"))

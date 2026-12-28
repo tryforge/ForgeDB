@@ -6,6 +6,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DataBase = void 0;
 const types_1 = require("../types");
+const __1 = require("..");
 const managers_1 = require("../managers");
 require("reflect-metadata");
 class DataBase extends managers_1.DataBaseManager {
@@ -21,6 +22,7 @@ class DataBase extends managers_1.DataBaseManager {
     db;
     static db;
     static emitter;
+    static locks = new Map();
     constructor(emitter, options) {
         super(options ?? { type: "better-sqlite3" });
         this.emitter = emitter;
@@ -45,8 +47,20 @@ class DataBase extends managers_1.DataBaseManager {
     static _identifierOf(data) {
         return "identifier" in data ? data.identifier : this.makeIdentifier(data);
     }
-    static async set(data) {
-        const identifier = this.makeIdentifier(data);
+    static async withLock(key, fn) {
+        const previous = this.locks.get(key) ?? Promise.resolve();
+        const result = previous.then(fn);
+        const tail = result.then(() => { }, () => { });
+        this.locks.set(key, tail);
+        try {
+            return await result;
+        }
+        finally {
+            if (this.locks.get(key) === tail)
+                this.locks.delete(key);
+        }
+    }
+    static async write(data, identifier, oldData) {
         const newData = new this.entities.Record();
         newData.identifier = identifier;
         newData.name = data.name;
@@ -56,17 +70,49 @@ class DataBase extends managers_1.DataBaseManager {
         if ("guildId" in data && data.guildId)
             newData.guildId = data.guildId;
         const repo = this.db.getRepository(this.entities.Record);
-        const oldData = (await repo.findOneBy({ identifier }));
         if (oldData && this.type === "mongodb") {
-            this.emitter.emit("variableUpdate", { newData, oldData });
             await repo.update(oldData, newData);
+            this.emitter.emit("variableUpdate", { newData, oldData });
         }
         else {
+            await repo.save(newData);
             oldData
                 ? this.emitter.emit("variableUpdate", { newData, oldData })
                 : this.emitter.emit("variableCreate", { data: newData });
-            await repo.save(newData);
         }
+    }
+    static async set(data) {
+        const identifier = this.makeIdentifier(data);
+        await this.withLock(identifier, async () => {
+            const oldData = (await this.get({ identifier }));
+            await this.write(data, identifier, oldData);
+        });
+    }
+    static async mutate(data, update) {
+        const identifier = this.makeIdentifier(data);
+        return await this.withLock(identifier, async () => {
+            const oldData = (await this.get({ identifier }));
+            const value = update(oldData?.value);
+            if (value === undefined)
+                return;
+            await this.write({ ...data, value }, identifier, oldData);
+            return value;
+        });
+    }
+    static async updateNumeric(ctx, key, operation) {
+        const fallback = (await this.get(key)) ? undefined : await __1.ForgeDB.resolveDefault(ctx, key.name);
+        if (fallback === __1.ForgeDB.STOP)
+            return null;
+        const value = await this.mutate(key, (current) => {
+            const base = Number(current ?? fallback ?? 0);
+            if (!Number.isFinite(base))
+                throw new Error(`Variable value of "${key.name}" is not a number`);
+            const result = operation(base);
+            if (!Number.isFinite(result))
+                throw new Error("Invalid operation result: division by zero or number too large");
+            return String(result);
+        });
+        return Number(value);
     }
     static async get(data) {
         const identifier = this._identifierOf(data);
@@ -82,13 +128,33 @@ class DataBase extends managers_1.DataBaseManager {
     }
     static async delete(data) {
         const identifier = this._identifierOf(data);
-        this.emitter.emit("variableDelete", {
-            data: (await this.db.getRepository(this.entities.Record).findOneBy({ identifier }))
-        });
-        return await this.db.getRepository(this.entities.Record).delete({ identifier });
+        const repo = this.db.getRepository(this.entities.Record);
+        const oldData = (await repo.findOneBy({ identifier }));
+        const result = await repo.delete({ identifier });
+        if (oldData)
+            this.emitter.emit("variableDelete", { data: oldData });
+        return result;
+    }
+    static async deleteWhere(filter) {
+        if (Object.keys(filter).length === 0)
+            return null;
+        const repo = this.db.getRepository(this.entities.Record);
+        const needRows = this.emitter.listenerCount("variableDelete") > 0 || this.type === "mongodb";
+        const rows = needRows ? (await repo.find({ where: filter })) : [];
+        const result = await repo.delete(filter);
+        for (const row of rows)
+            this.emitter.emit("variableDelete", { data: row });
+        return result.affected ?? rows.length;
     }
     static async wipe() {
-        return await this.db.getRepository(this.entities.Record).clear();
+        const repo = this.db.getRepository(this.entities.Record);
+        const hasListeners = this.emitter.listenerCount("variableDelete") > 0;
+        const rows = hasListeners ? (await repo.find()) : [];
+        const count = hasListeners ? rows.length : await repo.count();
+        await repo.clear();
+        for (const row of rows)
+            this.emitter.emit("variableDelete", { data: row });
+        return count;
     }
     static async cdWipe() {
         return await this.db.getRepository(this.entities.Cooldown).clear();
@@ -111,7 +177,12 @@ class DataBase extends managers_1.DataBaseManager {
             return await repo.save(cd);
     }
     static async cdDelete(identifier) {
-        await this.db.getRepository(this.entities.Cooldown).delete({ identifier });
+        return await this.db.getRepository(this.entities.Cooldown).delete({ identifier });
+    }
+    static async cdClean(predicate) {
+        const cooldowns = await this.db.getRepository(this.entities.Cooldown).find();
+        for (const cd of cooldowns.filter(predicate))
+            await this.cdDelete(cd.identifier);
     }
     static async cdTimeLeft(identifier) {
         const data = await this.db.getRepository(this.entities.Cooldown).findOneBy({ identifier });

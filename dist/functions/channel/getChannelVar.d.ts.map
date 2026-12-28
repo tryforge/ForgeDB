@@ -1,1 +1,1 @@
-{"version":3,"file":"getChannelVar.d.ts","sourceRoot":"","sources":["../../../src/functions/channel/getChannelVar.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAgD,cAAc,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;AAK7G,wBAyDE"}
+{"version":3,"file":"getChannelVar.d.ts","sourceRoot":"","sources":["../../../src/functions/channel/getChannelVar.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;AAK/D,wBA4CE"}

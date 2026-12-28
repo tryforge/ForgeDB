@@ -7,10 +7,10 @@ import type { Context } from "@tryforge/forgescript"
 import type { BaseChannel } from "discord.js"
 
 export function resolveChannel(ctx: Context, channel?: BaseChannel | null) {
-    const ch = channel ?? ctx.channel
-    if (!ch) return null
+    const chan = channel ?? ctx.channel
+    if (!chan) return null
     return {
-        id: ch.id,
-        guildId: "guildId" in ch ? ch.guildId : undefined,
+        id: chan.id,
+        guildId: "guildId" in chan ? chan.guildId : undefined,
     }
 }

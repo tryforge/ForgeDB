@@ -84,8 +84,8 @@ exports.default = new forgescript_1.NativeFunction({
         const code = this.hasField(8)
             ? this.data.fields[8]
             : undefined;
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6, 7);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 3, 4, 5, 6, 7);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [name, guild, sortType, max, page, sep, valueVar, positionVar] = args;
         const guildId = guild?.id ?? ctx.guild?.id;
@@ -102,15 +102,15 @@ exports.default = new forgescript_1.NativeFunction({
             const row = rows[i];
             const channelName = ctx.client.guilds.cache.get(guildId)?.channels.cache.get(row.id)?.name;
             const info = { channelName, ...row };
-            ctx.setEnvironmentKey(positionVar || "", index);
-            ctx.setEnvironmentKey(valueVar || "", info);
+            ctx.setEnvironmentKey(positionVar ?? "", index);
+            ctx.setEnvironmentKey(valueVar ?? "", info);
             if (!code) {
                 elements.push(`${index}. ${channelName} ~ ${row.value}`);
                 continue;
             }
-            const execution = await this["resolveCode"](ctx, code);
+            const execution = await this.resolveCode(ctx, code);
             if (execution.value)
-                elements.push(execution.value);
+                elements.push(String(execution.value));
         }
         return this.success(elements.join(sep || "\n"));
     },

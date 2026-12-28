@@ -23,7 +23,7 @@ export default new NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID for which to retrieve the variable of members",
+            description: "The guild for which to retrieve the variable of members",
             rest: false,
             type: ArgType.Guild,
             required: false,

@@ -22,7 +22,7 @@ export default new NativeFunction({
         },
         {
             name: "value",
-            description: "The value",
+            description: "The value to set",
             rest: false,
             required: true,
             type: ArgType.String,

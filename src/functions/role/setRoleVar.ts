@@ -32,7 +32,6 @@ export default new NativeFunction({
             description: "The role to set value for",
             rest: false,
             type: ArgType.Role,
-            required: true,
             pointer: 3
         },
         {
@@ -42,8 +41,9 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    async execute(_ctx, [name, value, role]) {
-        await DataBase.set({ type: "role", name, id: role.id, value, guildId: role.guild.id })
+    async execute(ctx, [name, value, role]) {
+        role ??= ctx.role
+        if (role) await DataBase.set({ type: "role", name, id: role.id, value, guildId: role.guild.id })
         return this.success()
     },
 })

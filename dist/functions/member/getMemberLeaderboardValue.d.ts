@@ -16,7 +16,7 @@ declare const _default: NativeFunction<[{
     name: string;
     description: string;
     rest: false;
-    type: ArgType.String;
+    type: ArgType.User;
     required: false;
 }, {
     name: string;

@@ -28,8 +28,8 @@ export default new NativeFunction({
             required: false,
         },
     ],
-    async execute(ctx, [name, message]) {
-        const id = message ?? ctx.message?.id
+    async execute(ctx, [name, messageId]) {
+        const id = messageId || ctx.message?.id
         if (id) await DataBase.delete({ type: "message", name, id })
         return this.success()
     },

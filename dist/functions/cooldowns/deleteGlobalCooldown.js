@@ -22,7 +22,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
     ],
     async execute(_ctx, [name]) {
-        structures_1.DataBase.cdDelete(structures_1.DataBase.make_cdIdentifier({ name }));
+        await structures_1.DataBase.cdDelete(structures_1.DataBase.make_cdIdentifier({ name }));
         return this.success();
     },
 });

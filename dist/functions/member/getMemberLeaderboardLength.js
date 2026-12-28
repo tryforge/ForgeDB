@@ -23,7 +23,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID for which to retrieve the variable of members",
+            description: "The guild for which to retrieve the variable of members",
             rest: false,
             type: forgescript_1.ArgType.Guild,
             required: false,

@@ -11,7 +11,7 @@ exports.default = new forgescript_1.NativeFunction({
     name: "$getMemberVar",
     version: "2.0.0",
     description: "Retrieves the value of a variable associated with a member",
-    output: forgescript_1.ArgType.Unknown,
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -23,14 +23,14 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "member ID",
-            description: "The member ID for which to retrieve the variable value",
+            description: "The member for which to retrieve the variable value",
             rest: false,
             type: forgescript_1.ArgType.User,
             required: false,
         },
         {
             name: "guild ID",
-            description: "The guild ID to which the member belongs",
+            description: "The guild to which the member belongs",
             rest: false,
             type: forgescript_1.ArgType.Guild,
             required: false,
@@ -43,7 +43,7 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.String,
         },
     ],
-    brackets: true,
+    output: forgescript_1.ArgType.Unknown,
     async execute(ctx, [name, member, guild, def]) {
         const id = member?.id ?? ctx.member?.id;
         const guildId = guild?.id ?? ctx.guild?.id;

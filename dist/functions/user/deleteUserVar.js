@@ -25,7 +25,6 @@ exports.default = new forgescript_1.NativeFunction({
             description: "The ID of the user",
             rest: false,
             type: forgescript_1.ArgType.User,
-            required: false,
         },
     ],
     async execute(ctx, [name, user]) {

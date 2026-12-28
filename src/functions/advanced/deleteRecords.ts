@@ -60,7 +60,7 @@ export default new NativeFunction({
 
         if (name) search = { name: Like(name) }
         if (id) search = { ...search, id }
-        if (type) search = { ...search, type: VariableType[type]?.toString() }
+        if (type !== null) search = { ...search, type: VariableType[type]?.toString() }
         if (value) search = { ...search, value: Like(value) }
         if (guild) search = { ...search, guildId: guild.id }
 

@@ -25,7 +25,7 @@ export default new NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID for which to retrieve the variable of members",
+            description: "The guild for which to retrieve the variable of members",
             rest: false,
             type: ArgType.Guild,
             required: false,
@@ -85,8 +85,8 @@ export default new NativeFunction({
             ? this.data.fields[8] as IExtendedCompiledFunctionField
             : undefined
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6, 7)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 3, 4, 5, 6, 7)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, guild, sortType, max, page, sep, valueVar, positionVar] = args
 
         const guildId = guild?.id ?? ctx.guild?.id
@@ -106,14 +106,14 @@ export default new NativeFunction({
             const username = ctx.client.guilds.cache.get(guildId)?.members.cache.get(row.id)?.user.username
 
             const info = { username, ...row }
-            ctx.setEnvironmentKey(positionVar || "", index)
-            ctx.setEnvironmentKey(valueVar || "", info)
+            ctx.setEnvironmentKey(positionVar ?? "", index)
+            ctx.setEnvironmentKey(valueVar ?? "", info)
             if (!code) {
                 elements.push(`${index}. ${username} ~ ${row.value}`)
                 continue
             }
-            const execution = await this["resolveCode"](ctx, code)
-            if (execution.value) elements.push(execution.value as string)
+            const execution = await this.resolveCode(ctx, code)
+            if (execution.value) elements.push(String(execution.value))
         }
 
         return this.success(elements.join(sep || "\n"))

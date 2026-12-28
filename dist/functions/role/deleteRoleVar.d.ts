@@ -10,7 +10,12 @@ declare const _default: NativeFunction<[{
     description: string;
     rest: false;
     type: ArgType.Role;
-    required: true;
+    pointer: number;
+}, {
+    name: string;
+    description: string;
+    rest: false;
+    type: ArgType.Guild;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=deleteRoleVar.d.ts.map

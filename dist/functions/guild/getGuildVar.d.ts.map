@@ -1,1 +1,1 @@
-{"version":3,"file":"getGuildVar.d.ts","sourceRoot":"","sources":["../../../src/functions/guild/getGuildVar.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAgD,cAAc,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;AAI7G,wBA0DE"}
+{"version":3,"file":"getGuildVar.d.ts","sourceRoot":"","sources":["../../../src/functions/guild/getGuildVar.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;AAI/D,wBA6CE"}

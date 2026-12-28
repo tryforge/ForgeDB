@@ -25,7 +25,6 @@ export default new NativeFunction({
             description: "The ID of the user",
             rest: false,
             type: ArgType.User,
-            required: false,
         },
     ],
     async execute(ctx, [name, user]) {

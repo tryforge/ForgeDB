@@ -32,14 +32,14 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "member ID",
-            description: "The member ID for which to retrieve the position",
+            description: "The member for which to retrieve the position",
             rest: false,
-            type: forgescript_1.ArgType.String,
+            type: forgescript_1.ArgType.User,
             required: false,
         },
         {
             name: "guild ID",
-            description: "The guild ID to which the member belongs",
+            description: "The guild to which the member belongs",
             rest: false,
             type: forgescript_1.ArgType.Guild,
             required: false,
@@ -51,7 +51,7 @@ exports.default = new forgescript_1.NativeFunction({
         if (!guildId)
             return this.success(0);
         const data = await structures_1.DataBase.find({ type: "member", name, guildId });
-        const index = (0, utils_1.sortRecords)(data, sortType).findIndex((s) => s.id === (member ?? ctx.member?.id));
+        const index = (0, utils_1.sortRecords)(data, sortType).findIndex((s) => s.id === (member?.id ?? ctx.member?.id));
         return this.success(index + 1);
     },
 });

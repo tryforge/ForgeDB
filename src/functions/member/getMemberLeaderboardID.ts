@@ -39,7 +39,7 @@ export default new NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID to which the member belongs",
+            description: "The guild to which the member belongs",
             rest: false,
             type: ArgType.Guild,
         },

@@ -35,8 +35,8 @@ exports.default = new forgescript_1.NativeFunction({
             required: false,
         },
     ],
-    async execute(ctx, [name, value, message]) {
-        const id = message ?? ctx.message?.id;
+    async execute(ctx, [name, value, messageId]) {
+        const id = messageId || ctx.message?.id;
         if (id)
             await structures_1.DataBase.set({ type: "message", name, id, value });
         return this.success();

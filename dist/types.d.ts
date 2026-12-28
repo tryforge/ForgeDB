@@ -1,6 +1,8 @@
 import { type FindOptionsWhere } from "typeorm";
 import type { IRunnable, IStates, Sendable } from "@tryforge/forgescript";
 import type { IDBEvents } from "./handlers/DBEventHandler";
+export declare const DefaultAutoCleanTargets: readonly ["guildDelete", "channelDelete", "threadDelete", "roleDelete", "messageDelete"];
+export type AutoCleanTarget = (typeof DefaultAutoCleanTargets)[number] | "memberRemove";
 export type IDataBaseOptions = ({
     type: "mysql" | "postgres";
     url?: string;
@@ -17,6 +19,7 @@ export type IDataBaseOptions = ({
     folder?: string;
 }) & {
     events?: Array<keyof IDBEvents>;
+    autoClean?: AutoCleanTarget[] | boolean;
 };
 export type BaseData = {
     name: string;
@@ -68,9 +71,15 @@ export declare enum VariableType {
     custom = 5,
     guild = 6
 }
+export type ErrorData = {
+    source: string;
+    error: Error;
+};
 export type ExtendedSendable = Sendable | SQLiteRecord;
 export interface IExtendedStates extends IStates {
+    cooldownData: Cooldown;
     recordData: SQLiteRecord;
+    errorData: ErrorData;
 }
 export type ExtendedStates = {
     [K in keyof IExtendedStates]?: {

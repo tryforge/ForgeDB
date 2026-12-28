@@ -13,8 +13,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MongoCooldown = exports.MongoRecord = exports.Cooldown = exports.SQLiteRecord = exports.PostgreSQLRecord = exports.MySQLRecord = exports.VariableType = exports.SortType = exports.RecordProperty = void 0;
+exports.MongoCooldown = exports.MongoRecord = exports.Cooldown = exports.SQLiteRecord = exports.PostgreSQLRecord = exports.MySQLRecord = exports.VariableType = exports.SortType = exports.RecordProperty = exports.DefaultAutoCleanTargets = void 0;
 const typeorm_1 = require("typeorm");
+exports.DefaultAutoCleanTargets = [
+    "guildDelete",
+    "channelDelete",
+    "threadDelete",
+    "roleDelete",
+    "messageDelete",
+];
 var RecordProperty;
 (function (RecordProperty) {
     RecordProperty["identifier"] = "identifier";
@@ -73,6 +80,7 @@ __decorate([
     __metadata("design:type", String)
 ], MySQLRecord.prototype, "guildId", void 0);
 exports.MySQLRecord = MySQLRecord = __decorate([
+    (0, typeorm_1.Index)(["type", "name", "guildId"]),
     (0, typeorm_1.Entity)("record")
 ], MySQLRecord);
 let PostgreSQLRecord = class PostgreSQLRecord {
@@ -109,6 +117,7 @@ __decorate([
     __metadata("design:type", String)
 ], PostgreSQLRecord.prototype, "guildId", void 0);
 exports.PostgreSQLRecord = PostgreSQLRecord = __decorate([
+    (0, typeorm_1.Index)(["type", "name", "guildId"]),
     (0, typeorm_1.Entity)("record")
 ], PostgreSQLRecord);
 let SQLiteRecord = class SQLiteRecord {
@@ -145,6 +154,7 @@ __decorate([
     __metadata("design:type", String)
 ], SQLiteRecord.prototype, "guildId", void 0);
 exports.SQLiteRecord = SQLiteRecord = __decorate([
+    (0, typeorm_1.Index)(["type", "name", "guildId"]),
     (0, typeorm_1.Entity)("record")
 ], SQLiteRecord);
 let Cooldown = class Cooldown {

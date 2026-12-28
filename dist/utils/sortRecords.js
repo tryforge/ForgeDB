@@ -6,6 +6,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sortRecords = sortRecords;
 const types_1 = require("../types");
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 const isNumeric = (v) => v.trim() !== "" && Number.isFinite(Number(v));
 function compareValues(a, b, asc) {
     const aNum = isNumeric(a);
@@ -14,7 +15,7 @@ function compareValues(a, b, asc) {
         return aNum ? -1 : 1;
     const result = aNum
         ? Number(a) - Number(b)
-        : a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+        : collator.compare(a, b);
     return asc ? result : -result;
 }
 function sortRecords(rows, sortType) {

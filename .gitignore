@@ -5,3 +5,5 @@ prisma
 *.sqlite
 */**__tests__
 database
+.vscode/
+.private/

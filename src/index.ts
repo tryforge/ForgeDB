@@ -8,12 +8,14 @@ import {
     EventManager,
     ForgeClient,
     ForgeExtension,
+    Interpreter,
+    type Context,
     type IExtendedCompilationResult
 } from "@tryforge/forgescript"
 import { TypedEmitter } from "tiny-typed-emitter"
 import { DataBase } from "./structures"
 import { DBCommandManager } from "./managers"
-import type { IDBEvents } from "./handlers"
+import { DBAutoCleanHandler, type IDBEvents } from "./handlers"
 import type { ExtendedStates, IDataBaseOptions } from "./types"
 import { version } from "../package.json"
 
@@ -24,11 +26,12 @@ export type TransformEvents<T> = {
 }
 
 export class ForgeDB extends ForgeExtension {
-    public static defaults?: Record<PropertyKey, IExtendedCompilationResult | unknown>
-
     name = "forge.db"
     description = "A fast and reliable database extension for ForgeScript."
     version = version
+
+    public static readonly STOP = Symbol("stop")
+    public static defaults?: Record<PropertyKey, IExtendedCompilationResult | unknown>
 
     public commands!: DBCommandManager
     public emitter = new TypedEmitter<TransformEvents<IDBEvents>>()
@@ -45,6 +48,8 @@ export class ForgeDB extends ForgeExtension {
 
         new DataBase(this.emitter, this.options).init()
         client.db = DataBase
+
+        new DBAutoCleanHandler(client, this.options?.autoClean)
 
         if (this.options?.events?.length)
             client.events.load(ForgeDBEventHandlerName, this.options.events)
@@ -68,6 +73,23 @@ export class ForgeDB extends ForgeExtension {
             }
         }
         return obj
+    }
+
+    public static async resolveDefault(ctx: Context, name: string) {
+        if (!ForgeDB.defaults || !(name in ForgeDB.defaults)) return undefined
+
+        const def = ForgeDB.defaults[name]
+        if (typeof def !== "object" || def === null || !("functions" in def)) return def
+
+        const result = await Interpreter.run(
+            ctx.clone({
+                data: def as IExtendedCompilationResult,
+                allowTopLevelReturn: true,
+                doNotSend: true,
+                redirectErrorsToConsole: true,
+            })
+        )
+        return result === null ? ForgeDB.STOP : result
     }
 }
 

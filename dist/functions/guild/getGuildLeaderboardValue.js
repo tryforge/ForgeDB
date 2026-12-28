@@ -37,7 +37,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID of the value",
+            description: "The guild of the value",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: false,

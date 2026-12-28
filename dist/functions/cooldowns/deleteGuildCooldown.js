@@ -29,7 +29,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
     ],
     async execute(ctx, [name, guild]) {
-        structures_1.DataBase.cdDelete(structures_1.DataBase.make_cdIdentifier({ name, id: guild?.id ?? ctx.guild?.id }));
+        await structures_1.DataBase.cdDelete(structures_1.DataBase.make_cdIdentifier({ name, id: guild?.id ?? ctx.guild?.id }));
         return this.success();
     },
 });

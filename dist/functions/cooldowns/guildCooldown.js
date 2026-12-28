@@ -43,24 +43,22 @@ exports.default = new forgescript_1.NativeFunction({
     ],
     async execute(ctx) {
         const code = this.data.fields[2];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [name, duration, guild] = args;
-        const cooldown = await structures_1.DataBase.cdTimeLeft(structures_1.DataBase.make_cdIdentifier({
-            name,
-            id: guild?.id ?? ctx.guild?.id
-        }));
+        const id = guild?.id ?? ctx.guild?.id;
+        const cooldown = await structures_1.DataBase.cdTimeLeft(structures_1.DataBase.make_cdIdentifier({ name, id }));
         if (cooldown.left !== 0) {
             ctx.setEnvironmentKey("time", cooldown.left);
-            const content = await this["resolveCode"](ctx, code);
-            if (!this["isValidReturnType"](content))
+            const content = await this.resolveCode(ctx, code);
+            if (!this.isValidReturnType(content))
                 return content;
-            ctx.container.content = content.value;
+            ctx.container.content = String(content.value);
             await ctx.container.send(ctx.obj);
             return this.stop();
         }
-        await structures_1.DataBase.cdAdd({ name, duration, id: guild?.id ?? ctx.guild?.id });
+        await structures_1.DataBase.cdAdd({ name, id, duration });
         return this.success();
     },
 });

@@ -1,0 +1,1 @@
+{"version":3,"file":"DBAutoCleanHandler.d.ts","sourceRoot":"","sources":["../../src/handlers/DBAutoCleanHandler.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,KAAK,WAAW,EAAU,MAAM,uBAAuB,CAAA;AAChE,OAAO,EAA2B,KAAK,eAAe,EAAoC,MAAM,UAAU,CAAA;AAG1G,qBAAa,kBAAkB;gBACR,MAAM,EAAE,WAAW,EAAE,MAAM,CAAC,EAAE,eAAe,EAAE,GAAG,OAAO;IA0C5E,OAAO,CAAC,aAAa;YAIP,MAAM;IAKpB,OAAO,CAAC,IAAI;CAGf"}

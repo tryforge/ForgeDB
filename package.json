@@ -1,12 +1,15 @@
 {
   "name": "@tryforge/forge.db",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Easy to use database for ForgeScript.",
   "types": "dist/index.d.ts",
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node dist/@build/license && tsc -p tsconfig.json",
-    "docgen": "npm run build && typedoc && node dist/docgen && tsc -p tsconfig.json",
+    "prepublishOnly": "tsc",
+    "check": "tsc --noEmit",
+    "compile": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && node dist/@build/license && npm run compile",
+    "docgen": "npm run build && node dist/@build/docs && node dist/docgen && npm run compile",
     "commit": "npm run docgen && node dist/@build/commit",
     "prettier": "prettier --write ./src/**/*",
     "test": "tsc && node dist/__tests__/"
@@ -29,11 +32,11 @@
   "license": "LGPL-3.0-or-later",
   "devDependencies": {
     "@tryforge/forgescript": "github:tryforge/ForgeScript#ab150b5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "better-sqlite3": "^13.2.0",
-    "discord.js": "^14.28.1",
+    "discord.js": "^14.29.0",
     "mongodb": "^7.10.0",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "typedoc": "^0.28.18",
     "typescript": "^6.0.3"
   },

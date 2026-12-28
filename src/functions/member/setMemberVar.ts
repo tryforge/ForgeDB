@@ -10,6 +10,7 @@ export default new NativeFunction({
     name: "$setMemberVar",
     version: "2.0.0",
     description: "Sets a member's value in a variable",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -28,27 +29,21 @@ export default new NativeFunction({
         },
         {
             name: "member ID",
-            description: "The ID of the member",
+            description: "The member to set value for",
             rest: false,
             type: ArgType.Member,
-            required: false,
             pointer: 3
         },
         {
             name: "guild ID",
-            description: "The guild ID",
+            description: "The guild to pull member from",
             rest: false,
             type: ArgType.Guild,
-            required: false,
         },
     ],
-    brackets: true,
-    async execute(ctx, [name, value, member, guild]) {
-        const id = member?.id ?? ctx.member?.id
-        const guildId = guild?.id ?? ctx.guild?.id
-        if (!id || !guildId) return this.success()
-
-        await DataBase.set({ type: "member", name, id, value, guildId })
+    async execute(ctx, [name, value, member]) {
+        member ??= ctx.member
+        if (member) await DataBase.set({ type: "member", name, id: member.id, value, guildId: member.guild.id })
         return this.success()
     },
 })

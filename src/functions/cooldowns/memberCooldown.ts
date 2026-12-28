@@ -51,29 +51,25 @@ export default new NativeFunction({
     async execute(ctx) {
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3, 4)
-        if (!this["isValidReturnType"](rt)) return rt
-        const [name, duration, member, guild] = args
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3, 4)
+        if (!this.isValidReturnType(rt)) return rt
+        const [baseName, duration, member, guild] = args
 
-        const cooldown = await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({
-            name: `${name}-${guild?.id ?? ctx.guild?.id}`,
-            id: member?.id ?? ctx.member?.id
-        }))
+        const name = `${baseName}-${guild?.id ?? ctx.guild?.id}`
+        const id = member?.id ?? ctx.member?.id
+
+        const cooldown = await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({ name, id }))
 
         if (cooldown.left !== 0) {
             ctx.setEnvironmentKey("time", cooldown.left)
-            const content = await this["resolveCode"](ctx, code)
-            if (!this["isValidReturnType"](content)) return content
-            ctx.container.content = content.value as string
+            const content = await this.resolveCode(ctx, code)
+            if (!this.isValidReturnType(content)) return content
+            ctx.container.content = String(content.value)
             await ctx.container.send(ctx.obj)
             return this.stop()
         }
 
-        await DataBase.cdAdd({
-            name: `${name}-${guild?.id ?? ctx.guild?.id}`,
-            id: member?.id ?? ctx.member?.id,
-            duration
-        })
+        await DataBase.cdAdd({ name, id, duration })
 
         return this.success()
     },

@@ -3,4 +3,5 @@
 * Copyright © 2026 BotForge
 */
 
+export * from "./DBAutoCleanHandler"
 export * from "./DBEventHandler"

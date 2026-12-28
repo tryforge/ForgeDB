@@ -3,6 +3,9 @@
 * Copyright © 2026 BotForge
 */
 
+import type { Context } from "@tryforge/forgescript"
+import type { TypedEmitter } from "tiny-typed-emitter"
+import type { DataSource } from "typeorm"
 import {
     Cooldown,
     IDataBaseOptions,
@@ -16,11 +19,9 @@ import {
     type RecordKey,
     SQLiteRecord
 } from "../types"
+import { ForgeDB, type TransformEvents } from ".."
 import { DataBaseManager } from "../managers"
 import type { IDBEvents } from "../handlers"
-import type { TransformEvents } from ".."
-import type { TypedEmitter } from "tiny-typed-emitter"
-import type { DataSource } from "typeorm"
 import "reflect-metadata"
 
 type AnyRecord = typeof SQLiteRecord | typeof MongoRecord | typeof MySQLRecord | typeof PostgreSQLRecord
@@ -43,6 +44,8 @@ export class DataBase extends DataBaseManager {
     private db: Promise<DataSource>
     private static db: DataSource
     private static emitter: TypedEmitter<TransformEvents<IDBEvents>>
+
+    private static locks = new Map<string, Promise<void>>()
 
     constructor(
         private emitter: TypedEmitter<TransformEvents<IDBEvents>>,
@@ -76,8 +79,19 @@ export class DataBase extends DataBaseManager {
         return "identifier" in data ? data.identifier : this.makeIdentifier(data)
     }
 
-    public static async set(data: RecordData) {
-        const identifier = this.makeIdentifier(data)
+    private static async withLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
+        const previous = this.locks.get(key) ?? Promise.resolve()
+        const result = previous.then(fn)
+        const tail = result.then(() => { }, () => { })
+        this.locks.set(key, tail)
+        try {
+            return await result
+        } finally {
+            if (this.locks.get(key) === tail) this.locks.delete(key)
+        }
+    }
+
+    private static async write(data: RecordData, identifier: string, oldData: SQLiteRecord | null) {
         const newData = new this.entities.Record()
         newData.identifier = identifier
         newData.name = data.name
@@ -88,17 +102,53 @@ export class DataBase extends DataBaseManager {
             newData.guildId = data.guildId
 
         const repo = this.db.getRepository(this.entities.Record)
-        const oldData = (await repo.findOneBy({ identifier })) as SQLiteRecord
 
         if (oldData && this.type === "mongodb") {
-            this.emitter.emit("variableUpdate", { newData, oldData })
             await repo.update(oldData, newData)
+            this.emitter.emit("variableUpdate", { newData, oldData })
         } else {
+            await repo.save(newData)
             oldData
                 ? this.emitter.emit("variableUpdate", { newData, oldData })
                 : this.emitter.emit("variableCreate", { data: newData })
-            await repo.save(newData)
         }
+    }
+
+    public static async set(data: RecordData) {
+        const identifier = this.makeIdentifier(data)
+        await this.withLock(identifier, async () => {
+            const oldData = (await this.get({ identifier })) as SQLiteRecord | null
+            await this.write(data, identifier, oldData)
+        })
+    }
+
+    public static async mutate(data: RecordKey, update: (current: string | undefined) => string | undefined) {
+        const identifier = this.makeIdentifier(data)
+        return await this.withLock(identifier, async () => {
+            const oldData = (await this.get({ identifier })) as SQLiteRecord | null
+            const value = update(oldData?.value)
+            if (value === undefined) return
+            await this.write({ ...data, value } as RecordData, identifier, oldData)
+            return value
+        })
+    }
+
+    public static async updateNumeric(ctx: Context, key: RecordKey, operation: (current: number) => number) {
+        const fallback = (await this.get(key)) ? undefined : await ForgeDB.resolveDefault(ctx, key.name)
+        if (fallback === ForgeDB.STOP) return null
+
+        const value = await this.mutate(key, (current) => {
+            const base = Number(current ?? fallback ?? 0)
+            if (!Number.isFinite(base))
+                throw new Error(`Variable value of "${key.name}" is not a number`)
+
+            const result = operation(base)
+            if (!Number.isFinite(result))
+                throw new Error("Invalid operation result: division by zero or number too large")
+
+            return String(result)
+        })
+        return Number(value)
     }
 
     public static async get(data: RecordKey | RecordIdentifier) {
@@ -118,14 +168,37 @@ export class DataBase extends DataBaseManager {
 
     public static async delete(data: RecordKey | RecordIdentifier) {
         const identifier = this._identifierOf(data)
-        this.emitter.emit("variableDelete", {
-            data: (await this.db.getRepository(this.entities.Record).findOneBy({ identifier })) as SQLiteRecord
-        })
-        return await this.db.getRepository(this.entities.Record).delete({ identifier })
+        const repo = this.db.getRepository(this.entities.Record)
+        const oldData = (await repo.findOneBy({ identifier })) as SQLiteRecord | null
+
+        const result = await repo.delete({ identifier })
+        if (oldData) this.emitter.emit("variableDelete", { data: oldData })
+        return result
     }
 
-    public static async wipe() {
-        return await this.db.getRepository(this.entities.Record).clear()
+    public static async deleteWhere(filter: RecordFilter) {
+        if (Object.keys(filter).length === 0) return null
+
+        const repo = this.db.getRepository(this.entities.Record)
+
+        const needRows = this.emitter.listenerCount("variableDelete") > 0 || this.type === "mongodb"
+        const rows = needRows ? ((await repo.find({ where: filter })) as SQLiteRecord[]) : []
+
+        const result = await repo.delete(filter)
+        for (const row of rows) this.emitter.emit("variableDelete", { data: row })
+        return result.affected ?? rows.length
+    }
+
+    public static async wipe(): Promise<number> {
+        const repo = this.db.getRepository(this.entities.Record)
+        const hasListeners = this.emitter.listenerCount("variableDelete") > 0
+
+        const rows = hasListeners ? ((await repo.find()) as SQLiteRecord[]) : []
+        const count = hasListeners ? rows.length : await repo.count()
+
+        await repo.clear()
+        for (const row of rows) this.emitter.emit("variableDelete", { data: row })
+        return count
     }
 
     public static async cdWipe() {
@@ -152,7 +225,12 @@ export class DataBase extends DataBaseManager {
     }
 
     public static async cdDelete(identifier: string) {
-        await this.db.getRepository(this.entities.Cooldown).delete({ identifier })
+        return await this.db.getRepository(this.entities.Cooldown).delete({ identifier })
+    }
+
+    public static async cdClean(predicate: (cd: Cooldown) => boolean) {
+        const cooldowns = await this.db.getRepository(this.entities.Cooldown).find()
+        for (const cd of cooldowns.filter(predicate)) await this.cdDelete(cd.identifier)
     }
 
     public static async cdTimeLeft(identifier: string) {

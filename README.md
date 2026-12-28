@@ -10,7 +10,9 @@
 <a href="https://discord.gg/hcJgjzPvqb"><img src="https://img.shields.io/discord/997899472610795580?logo=discord" alt="Discord"></a>
 </p>
 
-<h2 align="center">Contents</h2>
+---
+
+<h2>Contents</h2>
 
 1. Installation
    - [Effortless installation](#effortless-installation)
@@ -103,7 +105,7 @@ const client = new ForgeClient({
     ...options // The options you currently have
     extensions: [
         new ForgeDB({
-            type: ""; // The DataBase you want to use, available: mysql, postgres, better-sqlite3, mongodb
+            type: "" // The DataBase you want to use, available: mysql, postgres, better-sqlite3, mongodb
             url?: string
             host?: string
             port?: number
@@ -140,7 +142,7 @@ const client = new ForgeClient({
 })
 
 db.commands.add({
-    type: "" // Available types: connect, variableCreate, variableUpdate, variableDelete
+    type: "", // Available types: connect, variableCreate, variableUpdate, variableDelete
     code: `Your_Code_Goes_Here`
 })
 ```

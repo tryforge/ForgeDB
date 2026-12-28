@@ -23,14 +23,14 @@ export default new NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID for which to delete the variable value",
+            description: "The guild for which to delete the variable value",
             rest: false,
             type: ArgType.String,
             required: false,
         },
     ],
-    async execute(ctx, [name, guild]) {
-        const id = guild ?? ctx.guild?.id
+    async execute(ctx, [name, guildId]) {
+        const id = guildId || ctx.guild?.id
         if (id) await DataBase.delete({ type: "guild", name, id })
         return this.success()
     },

@@ -1,8 +1,8 @@
-import { ForgeClient, ForgeExtension, type IExtendedCompilationResult } from "@tryforge/forgescript";
+import { ForgeClient, ForgeExtension, type Context, type IExtendedCompilationResult } from "@tryforge/forgescript";
 import { TypedEmitter } from "tiny-typed-emitter";
 import { DataBase } from "./structures";
 import { DBCommandManager } from "./managers";
-import type { IDBEvents } from "./handlers";
+import { type IDBEvents } from "./handlers";
 import type { ExtendedStates, IDataBaseOptions } from "./types";
 export declare const ForgeDBEventHandlerName = "ForgeDBEvents";
 export type TransformEvents<T> = {
@@ -10,10 +10,11 @@ export type TransformEvents<T> = {
 };
 export declare class ForgeDB extends ForgeExtension {
     readonly options?: IDataBaseOptions | undefined;
-    static defaults?: Record<PropertyKey, IExtendedCompilationResult | unknown>;
     name: string;
     description: string;
     version: string;
+    static readonly STOP: unique symbol;
+    static defaults?: Record<PropertyKey, IExtendedCompilationResult | unknown>;
     commands: DBCommandManager;
     emitter: TypedEmitter<TransformEvents<IDBEvents>>;
     constructor(options?: IDataBaseOptions | undefined);
@@ -21,6 +22,7 @@ export declare class ForgeDB extends ForgeExtension {
     variables(rec: Record<PropertyKey, unknown>): void;
     static variables(rec: Record<PropertyKey, unknown>): void;
     private static compileVariables;
+    static resolveDefault(ctx: Context, name: string): Promise<unknown>;
 }
 declare module "@tryforge/forgescript" {
     interface ForgeClient {

@@ -3,9 +3,19 @@
 * Copyright © 2026 BotForge
 */
 
-import { Entity, Column, PrimaryColumn, ObjectIdColumn, type FindOptionsWhere } from "typeorm"
+import { Entity, Column, PrimaryColumn, ObjectIdColumn, type FindOptionsWhere, Index } from "typeorm"
 import type { IRunnable, IStates, Sendable } from "@tryforge/forgescript"
 import type { IDBEvents } from "./handlers/DBEventHandler"
+
+export const DefaultAutoCleanTargets = [
+    "guildDelete",
+    "channelDelete",
+    "threadDelete",
+    "roleDelete",
+    "messageDelete",
+] as const
+
+export type AutoCleanTarget = (typeof DefaultAutoCleanTargets)[number] | "memberRemove"
 
 export type IDataBaseOptions = (
     | {
@@ -25,7 +35,10 @@ export type IDataBaseOptions = (
         type: "better-sqlite3"
         folder?: string
     }
-) & { events?: Array<keyof IDBEvents> }
+) & {
+    events?: Array<keyof IDBEvents>
+    autoClean?: AutoCleanTarget[] | boolean
+}
 
 export type BaseData = {
     name: string
@@ -79,10 +92,17 @@ export enum VariableType {
     guild,
 }
 
+export type ErrorData = {
+    source: string
+    error: Error
+}
+
 export type ExtendedSendable = Sendable | SQLiteRecord
 
 export interface IExtendedStates extends IStates {
+    cooldownData: Cooldown
     recordData: SQLiteRecord
+    errorData: ErrorData
 }
 
 export type ExtendedStates = {
@@ -97,6 +117,7 @@ export interface IExtendedRunnable extends IRunnable {
     states?: ExtendedStates
 }
 
+@Index(["type", "name", "guildId"])
 @Entity("record")
 export class MySQLRecord {
     @PrimaryColumn()
@@ -118,6 +139,7 @@ export class MySQLRecord {
     guildId?: string
 }
 
+@Index(["type", "name", "guildId"])
 @Entity("record")
 export class PostgreSQLRecord {
     @PrimaryColumn()
@@ -139,6 +161,7 @@ export class PostgreSQLRecord {
     guildId?: string
 }
 
+@Index(["type", "name", "guildId"])
 @Entity("record")
 export class SQLiteRecord {
     @PrimaryColumn()

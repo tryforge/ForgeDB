@@ -44,25 +44,23 @@ export default new NativeFunction({
     async execute(ctx) {
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, duration, user] = args
 
-        const cooldown = await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({
-            name,
-            id: user?.id ?? ctx.user?.id
-        }))
+        const id = user?.id ?? ctx.user?.id
+        const cooldown = await DataBase.cdTimeLeft(DataBase.make_cdIdentifier({ name, id }))
 
         if (cooldown.left !== 0) {
             ctx.setEnvironmentKey("time", cooldown.left)
-            const content = await this["resolveCode"](ctx, code)
-            if (!this["isValidReturnType"](content)) return content
-            ctx.container.content = content.value as string
+            const content = await this.resolveCode(ctx, code)
+            if (!this.isValidReturnType(content)) return content
+            ctx.container.content = String(content.value)
             await ctx.container.send(ctx.obj)
             return this.stop()
         }
 
-        await DataBase.cdAdd({ name, duration, id: user?.id ?? ctx.user?.id })
+        await DataBase.cdAdd({ name, id, duration })
 
         return this.success()
     },

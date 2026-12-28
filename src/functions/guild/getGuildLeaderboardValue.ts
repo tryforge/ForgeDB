@@ -37,7 +37,7 @@ export default new NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID of the value",
+            description: "The guild of the value",
             rest: false,
             type: ArgType.String,
             required: false,

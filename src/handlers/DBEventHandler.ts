@@ -9,22 +9,16 @@ import { ForgeDB } from ".."
 
 export interface IDBEvents {
     connect: []
-    variableCreate: [
-        {
-            data: SQLiteRecord | null
-        },
-    ]
-    variableDelete: [
-        {
-            data: SQLiteRecord | null
-        },
-    ]
-    variableUpdate: [
-        {
-            newData: SQLiteRecord | null
-            oldData: SQLiteRecord | null
-        },
-    ]
+    variableCreate: [{
+        data: SQLiteRecord | null
+    }]
+    variableDelete: [{
+        data: SQLiteRecord | null
+    }]
+    variableUpdate: [{
+        newData: SQLiteRecord | null
+        oldData: SQLiteRecord | null
+    }]
 }
 
 export class DBEventHandler<T extends keyof IDBEvents> extends BaseEventHandler<IDBEvents, T> {

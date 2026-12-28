@@ -61,7 +61,7 @@ exports.default = new forgescript_1.NativeFunction({
             search = { name: (0, typeorm_1.Like)(name) };
         if (id)
             search = { ...search, id };
-        if (type)
+        if (type !== null)
             search = { ...search, type: types_1.VariableType[type]?.toString() };
         if (value)
             search = { ...search, value: (0, typeorm_1.Like)(value) };

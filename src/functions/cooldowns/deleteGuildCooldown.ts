@@ -29,7 +29,7 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx, [name, guild]) {
-        DataBase.cdDelete(DataBase.make_cdIdentifier({ name, id: guild?.id ?? ctx.guild?.id }))
+        await DataBase.cdDelete(DataBase.make_cdIdentifier({ name, id: guild?.id ?? ctx.guild?.id }))
         return this.success()
     },
 })

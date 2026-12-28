@@ -22,7 +22,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "value",
-            description: "The value",
+            description: "The value to set",
             rest: false,
             required: true,
             type: forgescript_1.ArgType.String,

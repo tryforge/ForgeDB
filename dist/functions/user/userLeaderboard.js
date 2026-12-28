@@ -77,8 +77,8 @@ exports.default = new forgescript_1.NativeFunction({
         const code = this.hasField(7)
             ? this.data.fields[7]
             : undefined;
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 3, 4, 5, 6);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 3, 4, 5, 6);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [name, sortType, max, page, sep, valueVar, positionVar] = args;
         const limit = Number(max) || 10;
@@ -92,15 +92,15 @@ exports.default = new forgescript_1.NativeFunction({
             const row = rows[i];
             const username = ctx.client.users.cache.get(row.id)?.username;
             const info = { username, ...row };
-            ctx.setEnvironmentKey(positionVar || "", index);
-            ctx.setEnvironmentKey(valueVar || "", info);
+            ctx.setEnvironmentKey(positionVar ?? "", index);
+            ctx.setEnvironmentKey(valueVar ?? "", info);
             if (!code) {
                 elements.push(`${index}. ${username} ~ ${row.value}`);
                 continue;
             }
-            const execution = await this["resolveCode"](ctx, code);
+            const execution = await this.resolveCode(ctx, code);
             if (execution.value)
-                elements.push(execution.value);
+                elements.push(String(execution.value));
         }
         return this.success(elements.join(sep || "\n"));
     },

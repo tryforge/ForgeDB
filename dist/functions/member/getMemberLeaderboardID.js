@@ -39,7 +39,7 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID to which the member belongs",
+            description: "The guild to which the member belongs",
             rest: false,
             type: forgescript_1.ArgType.Guild,
         },

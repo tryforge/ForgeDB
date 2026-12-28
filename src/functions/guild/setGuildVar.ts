@@ -30,10 +30,9 @@ export default new NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID for which to set the variable value",
+            description: "The guild for which to set the variable value",
             rest: false,
             type: ArgType.Guild,
-            required: false,
         },
     ],
     async execute(ctx, [name, value, guild]) {

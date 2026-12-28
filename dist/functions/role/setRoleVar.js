@@ -32,7 +32,6 @@ exports.default = new forgescript_1.NativeFunction({
             description: "The role to set value for",
             rest: false,
             type: forgescript_1.ArgType.Role,
-            required: true,
             pointer: 3
         },
         {
@@ -42,8 +41,10 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.Guild,
         },
     ],
-    async execute(_ctx, [name, value, role]) {
-        await structures_1.DataBase.set({ type: "role", name, id: role.id, value, guildId: role.guild.id });
+    async execute(ctx, [name, value, role]) {
+        role ??= ctx.role;
+        if (role)
+            await structures_1.DataBase.set({ type: "role", name, id: role.id, value, guildId: role.guild.id });
         return this.success();
     },
 });

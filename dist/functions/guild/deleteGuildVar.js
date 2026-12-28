@@ -23,14 +23,14 @@ exports.default = new forgescript_1.NativeFunction({
         },
         {
             name: "guild ID",
-            description: "The guild ID for which to delete the variable value",
+            description: "The guild for which to delete the variable value",
             rest: false,
             type: forgescript_1.ArgType.String,
             required: false,
         },
     ],
-    async execute(ctx, [name, guild]) {
-        const id = guild ?? ctx.guild?.id;
+    async execute(ctx, [name, guildId]) {
+        const id = guildId || ctx.guild?.id;
         if (id)
             await structures_1.DataBase.delete({ type: "guild", name, id });
         return this.success();

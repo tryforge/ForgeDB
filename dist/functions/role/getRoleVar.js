@@ -26,18 +26,26 @@ exports.default = new forgescript_1.NativeFunction({
             description: "The ID of the role",
             rest: false,
             type: forgescript_1.ArgType.Role,
-            required: true,
+            pointer: 2
+        },
+        {
+            name: "guild ID",
+            description: "The guild to pull role from",
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
         },
         {
             name: "default",
             description: "The default value if the identifier doesn't exist in the variable",
             rest: false,
-            required: false,
             type: forgescript_1.ArgType.String,
         },
     ],
     output: forgescript_1.ArgType.Unknown,
-    async execute(ctx, [name, role, def]) {
+    async execute(ctx, [name, role, _, def]) {
+        role ??= ctx.role;
+        if (!role)
+            return this.success();
         const data = await structures_1.DataBase.get({
             type: "role",
             name,
@@ -47,22 +55,8 @@ exports.default = new forgescript_1.NativeFunction({
         if (data === null || data === undefined) {
             if (def)
                 return this.successJSON(def);
-            else if (__1.ForgeDB.defaults && name in __1.ForgeDB.defaults) {
-                const defData = __1.ForgeDB.defaults[name];
-                if (typeof defData === "object" && defData !== null && "functions" in defData) {
-                    const d = defData;
-                    // Run
-                    const result = await forgescript_1.Interpreter.run(ctx.clone({
-                        data: d,
-                        allowTopLevelReturn: true,
-                        doNotSend: true,
-                        redirectErrorsToConsole: true,
-                    }));
-                    return result === null ? this.stop() : this.successJSON(result);
-                }
-                else
-                    return this.successJSON(defData);
-            }
+            const fallback = await __1.ForgeDB.resolveDefault(ctx, name);
+            return fallback === __1.ForgeDB.STOP ? this.stop() : this.successJSON(fallback);
         }
         return this.successJSON(data);
     },
